@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import SEO from '../components/SEO';
 import HeroSlider from '../components/home/HeroSlider.jsx';
 import ScarcityBar from '../components/home/ScarcityBar.jsx';
+import CameraStatement from '../components/home/CameraStatement.jsx';
 import BrandIntro from '../components/home/BrandIntro.jsx';
 import Cases from '../components/home/Cases.jsx';
 import Partners from '../components/home/Partners.jsx';
@@ -24,6 +25,7 @@ const Home = () => {
     <div className="bg-bg-primary">
       <SEO title={seo.title} description={seo.description} path="/" />
       <HeroSlider onPlay={setVideo} />
+      <CameraStatement />
       <BrandIntro />
       <Cases onPlay={setVideo} />
       <Partners />

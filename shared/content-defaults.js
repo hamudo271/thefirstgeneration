@@ -79,6 +79,13 @@ export const defaults = {
       note: "매월 20건 한정",
       button: "빠른 문의",
     },
+    // Scroll interlude between the hero and brandIntro (camera iris opens onto the next section)
+    statement: {
+      eyebrow: "THE FIRST GENERATION",
+      text: "카메라를 켜기 전에, 채널이 커질 이유부터 설계합니다.",
+      accent: "채널이 커질 이유부터",
+      fstops: ["F/16", "F/11", "F/8", "F/5.6", "F/4", "F/2.8", "F/2", "F/1.4"],
+    },
     brandIntro: {
       eyebrow: "Growth, Not Just Pretty",
       headline: "화려한 영상은 많습니다.\n채널을 키우는 영상은 드뭅니다.",
