@@ -31,6 +31,10 @@ export const defaults = {
     heroSlides: {
       bgVideo: "/hero/bg.mp4",
       bgVideoPoster: "/hero/bg-poster.jpg",
+      viewfinder: {
+        rec: "REC",
+        settings: ["4K", "F/2.8", "1/50", "ISO 800"],
+      },
       items: [
         {
           eyebrow: "GWANGJU MCN NO.1",

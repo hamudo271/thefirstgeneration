@@ -87,6 +87,8 @@
         "inLanguage": "ko-KR"
       }
     </script>
+    <!-- Camera-iris intro: once per session (see ApertureIntro.jsx). Runs before first paint. -->
+    <script>try{if(sessionStorage.getItem('tfg-intro-seen'))document.documentElement.setAttribute('data-intro-seen','')}catch(e){}</script>
   </head>
   <body>
     <div id="root"></div>

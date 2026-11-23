@@ -7,9 +7,17 @@ import { ArrowRight, X } from 'lucide-react';
 export const EASE_STANDARD = [0.22, 1, 0.36, 1];
 
 // Shared animation variants
+// Entrance = rise + "focus pull" (blur → sharp), like a lens finding focus.
+// The filter is dropped once done so it never leaves a containing block behind.
 export const fadeInUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE_STANDARD } },
+  hidden: { opacity: 0, y: 30, filter: 'blur(6px)' },
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: 'blur(0px)',
+    transition: { duration: 0.8, ease: EASE_STANDARD },
+    transitionEnd: { filter: 'none' },
+  },
 };
 export const stagger = {
   hidden: { opacity: 0 },

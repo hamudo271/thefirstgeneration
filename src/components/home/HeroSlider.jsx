@@ -3,6 +3,7 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { useContent } from '../../context/ContentContext.jsx';
 import { EASE_STANDARD, Eyebrow, ButtonLink, TextLink } from '../common/ui.jsx';
+import Viewfinder from './Viewfinder.jsx';
 
 const AUTOPLAY_MS = 6500;
 
@@ -65,14 +66,28 @@ const Stage = ({ items, short, index, onSelect, onPlay }) => {
               key={active.videoId}
               src={thumb(active.videoId)}
               alt=""
-              initial={{ opacity: 0, scale: 1.04 }}
-              animate={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, scale: 1.04, filter: 'blur(10px)' }}
+              animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.7, ease: EASE_STANDARD }}
               className="absolute inset-0 h-full w-full object-cover"
             />
           </AnimatePresence>
           <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/5 to-transparent" />
+          {/* Autofocus brackets lock on whenever the case changes */}
+          <motion.span
+            key={`af-${active.videoId}`}
+            aria-hidden
+            className="pointer-events-none absolute left-1/2 top-1/2 h-[46%] w-[38%] -translate-x-1/2 -translate-y-1/2"
+            initial={{ opacity: 0, scale: 1.3 }}
+            animate={{ opacity: [0, 1, 1, 0], scale: [1.3, 1, 1, 1] }}
+            transition={{ duration: 1.1, times: [0, 0.3, 0.75, 1], ease: EASE_STANDARD }}
+          >
+            <span className="absolute left-0 top-0 h-4 w-4 border-l-2 border-t-2 border-accent-soft" />
+            <span className="absolute right-0 top-0 h-4 w-4 border-r-2 border-t-2 border-accent-soft" />
+            <span className="absolute bottom-0 left-0 h-4 w-4 border-b-2 border-l-2 border-accent-soft" />
+            <span className="absolute bottom-0 right-0 h-4 w-4 border-b-2 border-r-2 border-accent-soft" />
+          </motion.span>
           <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 ring-1 ring-white/30 backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:bg-accent-primary">
             <Play size={24} className="ml-1 fill-white text-white" />
           </span>
@@ -128,6 +143,7 @@ const HeroSlider = ({ onPlay }) => {
   const [hovered, setHovered] = useState(false);
   const [stopped, setStopped] = useState(false);
   const timer = useRef(null);
+  const sectionRef = useRef(null);
   const total = slides.length;
   const paused = hovered || stopped || reduceMotion;
 
@@ -159,7 +175,7 @@ const HeroSlider = ({ onPlay }) => {
   const trust = (brandIntro?.stats || []).slice(0, 3);
 
   return (
-    <section className="relative overflow-hidden bg-ink lg:flex lg:min-h-[760px] lg:items-center xl:min-h-screen">
+    <section ref={sectionRef} className="relative overflow-hidden bg-ink lg:flex lg:min-h-[760px] lg:items-center xl:min-h-screen">
       {/* Background video, heavily dimmed so the stage reads first */}
       {bgVideo && (
         <video
@@ -184,6 +200,7 @@ const HeroSlider = ({ onPlay }) => {
         }}
       />
       <div className="dot-grid absolute inset-0 opacity-25 [mask-image:linear-gradient(to_bottom,#000,transparent_85%)]" />
+      <Viewfinder labels={heroSlides.viewfinder} target={sectionRef} />
 
       <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-14 px-6 pb-24 pt-32 md:pt-36 lg:grid-cols-12 lg:gap-10 lg:pb-28 lg:pt-32">
         {/* Copy */}
@@ -203,7 +220,7 @@ const HeroSlider = ({ onPlay }) => {
                   key={i}
                   aria-hidden={!on}
                   className={`[grid-area:1/1] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    on ? 'visible translate-y-0 opacity-100' : 'invisible translate-y-4 opacity-0'
+                    on ? 'visible translate-y-0 opacity-100 blur-0' : 'invisible translate-y-4 opacity-0 blur-[6px]'
                   }`}
                 >
                   <Eyebrow tone="dark" className="mb-6">{sl.eyebrow}</Eyebrow>
