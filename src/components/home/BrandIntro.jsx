@@ -226,7 +226,7 @@ const BrandIntro = () => {
   const [views, creators, followers, rank, ...extra] = brandIntro.stats;
 
   return (
-    <section className="relative overflow-hidden bg-bg-primary py-28 md:py-36">
+    <section className="relative overflow-hidden bg-bg-primary pb-28 pt-10 md:pb-36 md:pt-14">
       <div className="relative z-10 mx-auto max-w-7xl px-6">
         {/* Editorial header */}
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="mb-6">

@@ -72,7 +72,10 @@ const CameraStatement = () => {
   });
 
   if (!statement) return null;
-  const words = statement.text.split(' ');
+  // "\n" in the copy = a deliberate line break; each line balances on its own.
+  const lines = statement.text.split('\n').map((l) => l.split(' ').filter(Boolean));
+  const words = lines.flat();
+  const lineStart = lines.map((_, li) => lines.slice(0, li).reduce((n, l) => n + l.length, 0));
   const accentWords = new Set((statement.accent || '').split(' ').filter(Boolean));
 
   // Reduced motion: a plain dark statement band, no scroll choreography.
@@ -81,8 +84,12 @@ const CameraStatement = () => {
       <section className="bg-ink px-6 py-28 text-center md:py-36">
         <p className="mb-6 font-mono text-xs font-semibold tracking-[0.24em] text-accent-soft">{statement.eyebrow}</p>
         <p className="mx-auto max-w-5xl text-4xl font-extrabold leading-[1.18] tracking-tight text-white [text-wrap:balance] [word-break:keep-all] md:text-6xl">
-          {words.map((w, i) => (
-            <span key={i} className={accentWords.has(w) ? 'text-gradient' : undefined}>{w}{' '}</span>
+          {lines.map((line, li) => (
+            <span key={li} className="block [text-wrap:balance]">
+              {line.map((w, i) => (
+                <span key={i} className={accentWords.has(w) ? 'text-gradient' : undefined}>{w}{' '}</span>
+              ))}
+            </span>
           ))}
         </p>
       </section>
@@ -90,8 +97,8 @@ const CameraStatement = () => {
   }
 
   return (
-    <section ref={ref} className="relative h-[200vh] bg-ink lg:h-[240vh]">
-      <div className="sticky top-0 flex h-[100svh] items-center justify-center overflow-hidden bg-bg-primary">
+    <section ref={ref} className="relative h-[200vh] bg-[linear-gradient(to_bottom,var(--ink)_50%,var(--bg-primary)_50%)] lg:h-[240vh]">
+      <div className="sticky top-0 flex h-screen items-center justify-center overflow-hidden bg-bg-primary">
         {/* Iris blades — closed, they ARE the dark backdrop; they part to reveal the white next scene */}
         <motion.svg
           aria-hidden
@@ -136,13 +143,17 @@ const CameraStatement = () => {
         {/* Statement — pulls focus word by word */}
         <motion.div className="relative z-10 mx-auto max-w-6xl px-6 text-center" style={{ opacity: fadeOut }}>
           <p className="mb-8 font-mono text-xs font-semibold tracking-[0.24em] text-accent-soft md:mb-10">{statement.eyebrow}</p>
-          <p className="text-[2.15rem] font-extrabold leading-[1.18] tracking-tight [text-wrap:balance] [word-break:keep-all] sm:text-5xl md:text-6xl lg:text-[5.4rem]">
-            {words.map((w, i) => (
-              <React.Fragment key={i}>
-                <Word progress={scrollYProgress} index={i} count={words.length} accent={accentWords.has(w)}>
-                  {w}
-                </Word>{' '}
-              </React.Fragment>
+          <p className="text-[2rem] font-extrabold leading-[1.18] tracking-tight [text-wrap:balance] [word-break:keep-all] sm:text-5xl md:text-6xl lg:text-[5.4rem]">
+            {lines.map((line, li) => (
+              <span key={li} className="block [text-wrap:balance]">
+                {line.map((w, i) => (
+                  <React.Fragment key={i}>
+                    <Word progress={scrollYProgress} index={lineStart[li] + i} count={words.length} accent={accentWords.has(w)}>
+                      {w}
+                    </Word>{' '}
+                  </React.Fragment>
+                ))}
+              </span>
             ))}
           </p>
         </motion.div>

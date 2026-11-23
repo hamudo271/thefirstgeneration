@@ -82,7 +82,7 @@ export const defaults = {
     // Scroll interlude between the hero and brandIntro (camera iris opens onto the next section)
     statement: {
       eyebrow: "THE FIRST GENERATION",
-      text: "카메라를 켜기 전에, 채널이 커질 이유부터 설계합니다.",
+      text: "카메라를 켜기 전에,\n채널이 커질 이유부터 설계합니다.",
       accent: "채널이 커질 이유부터",
       fstops: ["F/16", "F/11", "F/8", "F/5.6", "F/4", "F/2.8", "F/2", "F/1.4"],
     },
@@ -434,7 +434,7 @@ export const defaults = {
     },
     hero: {
       eyebrow: "About Us",
-      headline: "과하게 포장된\n말이 아닌,",
+      headline: "과하게 포장된\n말이 아닌,\n결과로 증명합니다.",
       subhead:
         "더퍼스트제너레이션은 유튜브 플랫폼의 분석과 콘텐츠 제작, 크리에이터 매니지먼트까지 각 분야별 세부적인 부분을 다룹니다.\n단순하게 시간을 녹여 낸 작업이 아닌, 항상 소비자의 시선을 생각해서 콘텐츠를 제작합니다.",
     },
