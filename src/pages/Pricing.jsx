@@ -95,7 +95,8 @@ const PackageGrid = ({ id, index, title, sectionLabels, packages, inquiryLabel, 
     </motion.div>
     <motion.div
       variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true }}
-      className="grid grid-cols-1 gap-5 md:grid-cols-3"
+      // Four cards go 2×2 / 4-up so none sits alone on a row.
+      className={`grid grid-cols-1 gap-5 ${packages.length === 4 ? 'md:grid-cols-2 xl:grid-cols-4' : 'md:grid-cols-3'}`}
     >
       {packages.map((pkg, i) => (
         <motion.div key={i} variants={fadeInUp} className="card-surface flex flex-col rounded-[28px] p-7 md:p-8">
@@ -145,11 +146,12 @@ const Pricing = () => {
   const { shared } = useContent('serviceDetail');
   const labels = { staffLabel: videoSection.staffLabel, periodLabel: videoSection.periodLabel };
 
+  // A section with no packages (e.g. shortform, now quoted per project) is skipped entirely.
   const sections = [
     { id: 'youtube', ...videoSection },
     { id: 'shortform', ...shortformSection },
-    ...(otherSection?.packages?.length > 0 ? [{ id: 'other', ...otherSection }] : []),
-  ];
+    { id: 'other', ...otherSection },
+  ].filter((s) => s.packages?.length > 0);
 
   return (
     <div className="bg-bg-primary">

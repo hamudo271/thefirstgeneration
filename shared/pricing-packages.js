@@ -103,6 +103,13 @@ export const shortformPackages = [
 // "이 외 서비스" — pricing page extra service cards (no fixed price)
 export const otherPackages = [
   {
+    title: "숏폼 영상 제작",
+    features: [
+      { value: "영상 분량·카테고리에 맞춘 맞춤 견적" },
+      { value: "기획·촬영·편집부터 업로드 대행까지" },
+    ],
+  },
+  {
     title: "인플루언서 섭외",
     features: [
       { value: "소속 크리에이터 우선순위 매칭" },
