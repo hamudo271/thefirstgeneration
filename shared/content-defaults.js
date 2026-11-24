@@ -52,7 +52,7 @@ export const defaults = {
         },
         {
           eyebrow: "CASE · 크리에이터",
-          title: "총합 팔로워 72만, 20명의 크리에이터들은\n왜 더퍼스트제너레이션과 함께할까요?",
+          title: "총합 팔로워 72만, 24명의 크리에이터들은\n왜 더퍼스트제너레이션과 함께할까요?",
           accent: "더퍼스트제너레이션",
           desc: "단순 조회수가 아닌,\n지속 가능한 성장을 만들기 때문입니다.",
           image: "/hero/building.jpg",
@@ -65,6 +65,14 @@ export const defaults = {
           image: "/hero/brand-light.jpg",
         },
       ],
+      // Player window on the right of each hero slide (slide N → stage[N]); the phone keeps `short`.
+      stage: [
+        { videoId: "9mGcuTiI7P8", tag: "푸드", creator: "광주일번 인싸영감", title: "살아있는 고등어를 회로 먹으면 맛이 어떨까?" },
+        { videoId: "iZ-c1SCAOrY", tag: "푸드", creator: "바다다 장주선", title: "마트 연어, 숙성부터 스테이크까지" },
+        { videoId: "gYeA97-rdbk", tag: "비즈니스", creator: "원다마린산업", title: "보트 출고하는 날, 선주님과 첫 항해" },
+        { videoId: "Ub3Wi5MKbcI", tag: "기업 홍보영상", creator: "빛고을스타", title: "프리모모터스 회사 홍보 영상" },
+      ],
+      short: { videoId: "t3CiTdjY2hE", tag: "푸드 쇼츠", creator: "1분 광주맛집", title: "첨단 돌짜장 맛집 소개" },
       ctaPrimary: "무료 상담 받기",
       ctaSecondary: "제작 사례 보기",
     },
@@ -118,7 +126,7 @@ export const defaults = {
           value: "3.1억+", label: "누적 조회수", desc: "소속 크리에이터 채널이 만든 실제 조회수",
           times: 6, note: "대한민국 국민 모두가\n6번씩 본 셈입니다", base: "대한민국 인구 약 5,100만 명 기준",
         },
-        { value: "20명", label: "소속 크리에이터", desc: "맛집·푸드부터 비즈니스·반려동물까지" },
+        { value: "24명", label: "소속 크리에이터", desc: "맛집·푸드부터 비즈니스·반려동물까지" },
         {
           value: "72만", label: "총합 팔로워", desc: "유튜브·인스타그램 합산",
           ratio: 0.51, note: "광주 인구의 절반이 넘는 규모", base: "광주 인구 약 140만 명",
@@ -137,8 +145,8 @@ export const defaults = {
       items: [
         { videoId: "9mGcuTiI7P8", tag: "푸드", creator: "광주일번 인싸영감", title: "살아있는 고등어를 회로 먹으면 맛이 어떨까?" },
         { videoId: "tPocanxfvyU", tag: "푸드", creator: "제대로농수산", title: "제철 맞은 통영 굴, 이건 꼭 드셔야 합니다" },
-        { videoId: "6cnDaTTy45s", tag: "푸드", creator: "수드래곤형님", title: "마트에서 국산 생참치 해체해봤습니다" },
-        { videoId: "t3CiTdjY2hE", tag: "푸드 쇼츠", creator: "1분 광주맛집", title: "첨단 돌짜장 맛집 소개" },
+        { videoId: "QZJFJAOKglQ", tag: "여행", creator: "옥빈관 인숙이", title: "담양 메타프로방스, 20년 만에 가봤습니다" },
+        { videoId: "iZ-c1SCAOrY", tag: "푸드", creator: "바다다 장주선", title: "마트 연어, 숙성부터 스테이크까지" },
         { videoId: "Ub3Wi5MKbcI", tag: "기업 홍보영상", creator: "빛고을스타", title: "프리모모터스 회사 홍보 영상" },
         { videoId: "6HE9piaR9zU", tag: "기업 홍보영상", creator: "칭찬모아", title: "칭찬모아 서비스 홍보 영상" },
         { videoId: "hAYRu6sdANA", tag: "기업 홍보영상", creator: "스커드", title: "올댓뷰티아카데미 광고 영상" },
@@ -147,8 +155,8 @@ export const defaults = {
     },
     partners: {
       eyebrow: "Our Creators",
-      headline: "저희는 브랜드와 크리에이터를\n연결하는 미디어 파트너입니다.",
-      accent: "미디어 파트너",
+      headline: "브랜드와 크리에이터를 연결하고,\n크리에이터와 함께 성장합니다.",
+      accent: "함께 성장",
       subhead: "카드를 누르면 각 크리에이터의 실제 채널로 이동합니다.",
       moreLabel: "회사 소개 보기",
       morePath: "/company",
@@ -164,26 +172,30 @@ export const defaults = {
         note: "소속 크리에이터 명단 기준 · 자동 집계",
       },
       items: [
-        { name: "1분맛집", channel: "유튜브", followers: "9.64만명", desc: "맛집 소개", href: "https://www.youtube.com/@1분광주맛집", image: "/creators/1min-matjib.png" },
-        { name: "광주푸드스탑", channel: "인스타", followers: "12.6만명", desc: "맛집 소개", href: "https://www.instagram.com/gwangju_food_stop", image: "/creators/gwangju-foodstop.png" },
-        { name: "광주일번 인싸영감", channel: "유튜브", followers: "5.92천명", desc: "맛집 소개", href: "https://www.youtube.com/@광주일번", image: "/creators/gwangju-inssa.png" },
+        { name: "1분 광주맛집", channel: "유튜브", followers: "9.73만명", desc: "맛집 소개", href: "https://www.youtube.com/@1분광주맛집", image: "/creators/1min-matjib.png" },
+        { name: "광주푸드스탑", channel: "인스타", followers: "12.8만명", desc: "맛집 소개", href: "https://www.instagram.com/gwangju_food_stop", image: "/creators/gwangju-foodstop.png" },
+        { name: "광주일번 인싸영감", channel: "유튜브", followers: "6.25천명", desc: "맛집 소개", href: "https://www.youtube.com/@광주일번", image: "/creators/gwangju-inssa.png" },
         { name: "광주스토리", channel: "인스타", followers: "3.3만명", desc: "맛집 소개", href: "https://www.instagram.com/gwangju.story", image: "/creators/gwangju-story.png" },
-        { name: "제대로농수산", channel: "유튜브", followers: "3.28천명", desc: "농수산물 유통", href: "https://www.youtube.com/@제대로농수산", image: "/creators/jedaero.png" },
+        { name: "제대로농수산", channel: "유튜브", followers: "3.34천명", desc: "농수산물 유통", href: "https://www.youtube.com/@제대로농수산", image: "/creators/jedaero.png" },
         { name: "태인핏", channel: "인스타", followers: "1.4만명", desc: "헬스 인플루언서", href: "https://www.instagram.com/taein_fit/", image: "/creators/taein-fit.png" },
-        { name: "예찬하다 | YECHAN", channel: "유튜브", followers: "2.33천명", desc: "커플/호텔 브이로그", href: "https://www.youtube.com/@예찬하다94", image: "/creators/yechan.png" },
+        { name: "예찬하다 | YECHAN", channel: "유튜브", followers: "2.66천명", desc: "일상", href: "https://www.youtube.com/@예찬하다94", image: "/creators/yechan.png" },
         { name: "로드니", channel: "인스타", followers: "7.1만명", desc: "맛집 소개", href: "https://www.instagram.com/roadney_", image: "/creators/roadney.png" },
         { name: "스튜디오워매", channel: "인스타", followers: "5.3만명", desc: "맛집 소개", href: "https://www.instagram.com/studio_wamae/", image: "/creators/studio-wamae.png" },
         { name: "아따광주", channel: "인스타", followers: "2.4만명", desc: "맛집 소개", href: "https://www.instagram.com/adda_gwangju", image: "/creators/adda-gwangju.png" },
-        { name: "성공인사이드", channel: "유튜브", followers: "1.41만명", desc: "사업가 소개", href: "https://www.youtube.com/@성공인사이드", image: "/creators/success-inside.png" },
+        { name: "성공인사이드", channel: "유튜브", followers: "1.42만명", desc: "사업가 소개", href: "https://www.youtube.com/@성공인사이드", image: "/creators/success-inside.png" },
         { name: "하늘고마", channel: "유튜브", followers: "4.76만명", desc: "부업/어플/가상화폐", href: "https://www.youtube.com/@skygoma062", image: "/creators/haneulgoma.png" },
         { name: "김수민 작가", channel: "인스타", followers: "3.5만명", desc: "작가/에세이", href: "https://www.instagram.com/youloveday/", image: "/creators/kim-sumin.png" },
         { name: "장첸-길출신 아기고양이", channel: "유튜브", followers: "1.82만명", desc: "반려동물/고양이", href: "https://www.youtube.com/@장첸", image: "/creators/jangchen.png" },
-        { name: "무명감독이지만", channel: "유튜브", followers: "1천명", desc: "맛집 소개", href: "https://www.youtube.com/@아직무명감독이지만", image: "/creators/mumyeong.png" },
-        { name: "광주핫걸", channel: "인스타", followers: "4.8천명", desc: "맛집 소개", href: "https://www.instagram.com/gwangju_hotgirl", image: "/creators/gwangju-hotgirl.png" },
+        { name: "무명감독이지만", channel: "유튜브", followers: "1.27천명", desc: "맛집 소개", href: "https://www.youtube.com/@아직무명감독이지만", image: "/creators/mumyeong.png" },
+        { name: "광주핫걸", channel: "인스타", followers: "6.6천명", desc: "맛집 소개", href: "https://www.instagram.com/gwangju_hotgirl", image: "/creators/gwangju-hotgirl.png" },
         { name: "수드래곤형님", channel: "유튜브", followers: "121명", desc: "수산물/요리", href: "https://www.youtube.com/@sudragonpark", image: "/creators/sudragon.png" },
         { name: "스커드", channel: "유튜브", followers: "2.7만명", desc: "맛집 소개 / 게임", href: "https://www.youtube.com/@스커드", image: "/creators/skud.png" },
-        { name: "남자 정대웅", channel: "유튜브", followers: "154명", desc: "일상/여행/인테리어", href: "https://www.youtube.com/@남자정대웅", image: "/creators/namja-jeongdaeung.png" },
-        { name: "바다다 장주선", channel: "유튜브", followers: "1.88천명", desc: "요리/장사 노하우", href: "https://www.youtube.com/@badada_pocha", image: "/creators/badada-pocha.png" },
+        { name: "남자 정대웅", channel: "유튜브", followers: "209명", desc: "일상/여행/인테리어", href: "https://www.youtube.com/@남자정대웅", image: "/creators/namja-jeongdaeung.png" },
+        { name: "바다다 장주선", channel: "유튜브", followers: "6.83천명", desc: "요리/장사 노하우", href: "https://www.youtube.com/@badada_pocha", image: "/creators/badada-pocha.png" },
+        { name: "핑크썸", channel: "인스타", followers: "5.2천명", desc: "맛집/요리/육아", href: "https://www.instagram.com/pinksomme/", image: "/creators/pinksomme.png" },
+        { name: "옥빈관 인숙이", channel: "유튜브", followers: "18명", desc: "담양 한정식/떡갈비", href: "https://www.youtube.com/@damyang_okbingwan", image: "/creators/okbingwan.png" },
+        { name: "원다마린산업", channel: "유튜브", followers: "603명", desc: "선박/보트 제조", href: "https://www.youtube.com/@wonda0026", image: "/creators/wonda-marine.png" },
+        { name: "우리끼리", channel: "유튜브", followers: "546명", desc: "일상/예능", href: "https://www.youtube.com/@우리끼리-b2p", image: "/creators/urikkiri.png" },
       ],
     },
     testimonials: {
@@ -201,7 +213,7 @@ export const defaults = {
           name: "김**",
           rating: 5.0,
           brand: "",
-          body: "상담을 받을 때부터 전문적인 느낌이 확 들었습니다. 제 의견을 충분히 반영할 수 있었고, 무엇보다도 성과가 없을 경우 100% 환불 보장이라는 점이 정말 마음에 들었어요. 자신감 있게 서비스를 제공하는 업체는 흔치 않은데...감격했네요.",
+          body: "AI 자동편집이 아무리 발전했다고 해도, 영상의 완성도는 결국 누가 어떻게 만드느냐에 따라 달라진다는 것을 많이 체감하고 있습니다.\n\n콘텐츠의 방향성을 고민하고 장면마다 적절한 연출을 더하는 것은 여전히 사람의 역할입니다. 채널의 성장과 브랜드의 가치를 함께 고민한다면, 더퍼스트제너레이션에 맡기는 것이 현명한 선택!",
         },
         {
           name: "지**",
@@ -264,7 +276,7 @@ export const defaults = {
         },
         {
           title: "더퍼스트제너레이션과 함께합니다",
-          desc: "20명의 소속 크리에이터와 함께하며 얻은 노하우로 클라이언트의 성장을 함께 고민합니다.",
+          desc: "24명의 소속 크리에이터와 함께하며 얻은 노하우로 클라이언트의 성장을 함께 고민합니다.",
         },
         {
           title: "실제 후기입니다",
@@ -425,12 +437,12 @@ export const defaults = {
       { label: "누적 조회수", value: "3.1억+", desc: "소속 크리에이터 채널이 만든 누적 조회수" },
       { label: "제작 영상", value: "1,000+", desc: "직접 기획·촬영·편집한 영상" },
       { label: "유튜브 운영", value: "7년", desc: "채널을 직접 운영하며 쌓은 노하우" },
-      { label: "소속 크리에이터", value: "20명", desc: "맛집·푸드부터 비즈니스·반려동물까지" },
+      { label: "소속 크리에이터", value: "24명", desc: "맛집·푸드부터 비즈니스·반려동물까지" },
     ],
     seo: {
       title: "광주 MCN 회사 소개",
       description:
-        "광주광역시 서구에 위치한 MCN 더퍼스트제너레이션. 소속 크리에이터 20명, 누적 조회수 3억 1천만 회. 회사의 정체성과 팀 구성, 일하는 방식을 소개합니다.",
+        "광주광역시 서구에 위치한 MCN 더퍼스트제너레이션. 소속 크리에이터 24명, 누적 조회수 3억 1천만 회. 회사의 정체성과 팀 구성, 일하는 방식을 소개합니다.",
     },
     hero: {
       eyebrow: "About Us",
@@ -453,7 +465,7 @@ export const defaults = {
     teamwork: {
       headline: "우리는 함께 언제나 도전합니다.",
       subhead:
-        "광주에서 시작한 더퍼스트제너레이션은 지금 20명의 크리에이터, 그리고 뜻을 함께하는 동료들과 함께합니다.\n혼자의 힘으로는 모든 사람들을 만족시킬 수 없었지만, 팀의 힘으로 광고주분들이 추구하는 가치를 전달할 수 있었습니다.",
+        "광주에서 시작한 더퍼스트제너레이션은 지금 24명의 크리에이터, 그리고 뜻을 함께하는 동료들과 함께합니다.\n혼자의 힘으로는 모든 사람들을 만족시킬 수 없었지만, 팀의 힘으로 광고주분들이 추구하는 가치를 전달할 수 있었습니다.",
     },
     team: {
       eyebrow: "Our Team",
@@ -469,7 +481,7 @@ export const defaults = {
         },
         {
           role: "크리에이터 매니저",
-          desc: "소속 크리에이터 20명의 채널 방향과 성장을 함께 설계합니다. 콘텐츠 기획부터 브랜드 광고 협업까지 크리에이터의 모든 순간을 지원합니다.",
+          desc: "소속 크리에이터 24명의 채널 방향과 성장을 함께 설계합니다. 콘텐츠 기획부터 브랜드 광고 협업까지 크리에이터의 모든 순간을 지원합니다.",
         },
         {
           role: "수치 분석가",
@@ -665,7 +677,7 @@ export const defaults = {
           heroImage: "/services/youtube-management.jpg",
           introTitle: "성장 속도가 확연히 다릅니다",
           introText:
-            '혹시 그거 아시나요? 인스타그램으로 팔로워 수십만을 달성해도 유튜브로 성공하기는 하늘에 별따기입니다. 각 플랫폼마다 원하는 바가 다르기 때문입니다. 더퍼스트제너레이션은 유튜브를 7년간 직접 운영해 온 노하우로, 소속 크리에이터 20명과 누적 조회수 3억 1천만 회를 만들었습니다. 우리의 목적은 간단합니다. 오로지 "채널의 성공"입니다.',
+            '혹시 그거 아시나요? 인스타그램으로 팔로워 수십만을 달성해도 유튜브로 성공하기는 하늘에 별따기입니다. 각 플랫폼마다 원하는 바가 다르기 때문입니다. 더퍼스트제너레이션은 유튜브를 7년간 직접 운영해 온 노하우로, 소속 크리에이터 24명과 누적 조회수 3억 1천만 회를 만들었습니다. 우리의 목적은 간단합니다. 오로지 "채널의 성공"입니다.',
           pricing: [
             {
               name: "종합관리형 250",
@@ -769,14 +781,7 @@ export const defaults = {
           introTitle: "핵심인 거 모르는 사람도 있나요..?",
           introText:
             "혹시 그거 아시나요? 짧은 영상은 이제 인스타그램에서만 사용하고 있지 않습니다. 네이버, 유튜브, 틱톡 등 현재 SNS에서 가장 큰 영향력을 가지고 있습니다. 숏폼 제작 서비스는 더퍼스트제너레이션에서 릴스를 직접 기획부터 편집까지 진행하는 서비스입니다. 소비자의 구매 포인트 분석을 통해 구매전환이 이루어질 수 있도록 제작해 드립니다.",
-          pricing: [
-            { name: "전문 숏폼 30", price: "330,000", vat: "VAT포함", features: [{ value: "에디터 1인 / 전문 기획 1인" }] },
-            { name: "전문 숏폼 50", price: "550,000", vat: "VAT포함", features: [{ value: "에디터 1인 / 전문 기획 1인 / 분석가 1인" }] },
-            { name: "전문 숏폼 100", price: "1,100,000", vat: "VAT포함", features: [{ value: "에디터 2인 / 전문 기획 1인 / 분석가 1인" }] },
-            { name: "전문 숏폼 200", price: "2,200,000", vat: "VAT포함", features: [{ value: "에디터 2인 / 전문 기획 3인 / 전문 분석 1인" }] },
-            { name: "브랜디드 숏폼 300", price: "3,300,000", vat: "VAT포함", features: [{ value: "촬영감독 1인 / 에디터 2인 / 전문 기획 1인 / 분석가 1인" }] },
-            { name: "브랜디드 숏폼 500", price: "5,500,000", vat: "VAT포함", features: [{ value: "촬영감독 3인 / 에디터 2인 / 전문 기획 3인 / 전문 분석 1인" }] },
-          ],
+          pricing: [], // 가격 비공개 — 영상 분량·카테고리·섭외 대상에 따라 달라 상담 후 견적 (2026-11-24)
         },
         {
           id: "service-3",
@@ -798,7 +803,7 @@ export const defaults = {
               },
               {
                 "t": "크리에이터 매칭",
-                "d": "소속 크리에이터 20명의 시청자층과 과거 협업 반응을 기준으로 후보를 제안드립니다."
+                "d": "소속 크리에이터 24명의 시청자층과 과거 협업 반응을 기준으로 후보를 제안드립니다."
               },
               {
                 "t": "콘텐츠 기획",
@@ -819,7 +824,7 @@ export const defaults = {
             "items": [
               {
                 "q": "어떤 크리에이터가 있는지 미리 볼 수 있나요?",
-                "a": "네. 홈페이지에 소속 크리에이터 20명의 채널과 팔로워 수를 공개하고 있습니다. 상담 시 업종에 맞는 후보를 추려 제안드립니다."
+                "a": "네. 홈페이지에 소속 크리에이터 24명의 채널과 팔로워 수를 공개하고 있습니다. 상담 시 업종에 맞는 후보를 추려 제안드립니다."
               },
               {
                 "q": "섭외 비용은 어떻게 책정되나요?",
@@ -843,11 +848,7 @@ export const defaults = {
           introTitle: "전문가의 편집스타일은 뭐가 다를까요?",
           introText:
             '혹시 그거 아시나요? 요즘 영상 하나 잘 만들면, 브랜드 인지도가 확 올라갑니다. 지금 유행하는 편집 스타일, 그 흐름을 정확히 읽고 있어야 가능한 이야기죠. 더퍼스트제너레이션은 트렌디한 영상미와 빠른 전달력을 갖춘 전문 영상 편집 대행 서비스를 제공합니다. 기획부터 편집, 자막 디자인까지 "딱 요즘 스타일"이 필요하다면, 바로 저희입니다.',
-          pricing: [
-            { name: "전문 영상편집 50", price: "550,000", vat: "VAT포함", features: [{ value: "에디터 1인 / 전문 기획 1인 / 디자이너 1인" }] },
-            { name: "전문 영상편집 77", price: "770,000", vat: "VAT포함", features: [{ value: "에디터 1인 / 전문 기획 1인 / 분석가 1인" }] },
-            { name: "고급 모션 영상편집 300", price: "3,300,000", vat: "VAT포함", features: [{ value: "에디터 1인 / 전문 기획 1인 / 분석가 1인" }, { value: "고급 모션그래픽" }] },
-          ],
+          pricing: [], // 가격 비공개 — 영상 분량·카테고리·섭외 대상에 따라 달라 상담 후 견적 (2026-11-24)
         },
         {
           id: "service-4",
@@ -914,11 +915,7 @@ export const defaults = {
           introTitle: "프로덕션을 거쳐 수치 분석까지",
           introText:
             "혹시 그거 아시나요? 요즘 영상은 그냥 '예쁘게'만 만들면 안 됩니다. 기획부터 촬영, 편집, 자막, 음악, 콘텐츠 전략까지 요즘 유행하는 영상 제작의 모든 과정, 더퍼스트제너레이션에서 올인원으로 제공합니다. 콘텐츠 하나를 만들더라도 브랜드의 목적, 고객의 반응, SNS 알고리즘까지 전부 고려해서 제작해야 제대로 퍼질 수 있습니다.",
-          pricing: [
-            { name: "영상 제작 110", price: "1,100,000", vat: "VAT포함", features: [{ value: "에디터 1인 / 전문 기획 1인 / 디자이너 1인 / 카메라 1대" }] },
-            { name: "영상 제작 220", price: "2,200,000", vat: "VAT포함", features: [{ value: "에디터 1인 / 전문 기획 1인 / 분석가 1인 / 카메라 2대" }] },
-            { name: "브랜드 광고 영상", price: "11,000,000", vat: "VAT포함", features: [{ value: "에디터 1인 / 전문 기획 1인 / 분석가 1인" }, { value: "CF급 퀄리티" }] },
-          ],
+          pricing: [], // 가격 비공개 — 영상 분량·카테고리·섭외 대상에 따라 달라 상담 후 견적 (2026-11-24)
         },
       ],
     },
@@ -952,19 +949,19 @@ export const defaults = {
         { videoId: "RuF7v9K-Qac", category: "푸드", title: "담양 국수거리 맛집 검증", creator: "아직 무명감독이지만", desc: "현장 검증 포맷의 맛집 콘텐츠. 몰입도를 유지하는 컷 편집과 자막 구성에 집중." },
         { videoId: "k9OJDQQ3Crs", category: "홍보영상", title: "긋시아케어링 요양원 홍보 영상", creator: "빛고을스타", desc: "요양 시설의 신뢰감을 전달하기 위해 공간과 종사자 중심으로 촬영한 홍보 영상." },
         { videoId: "RYGg_WwEPkc", category: "비즈니스", title: "32살에 150억 CEO가 된 이유", creator: "성공인사이드", desc: "사업가 인터뷰 콘텐츠. 서사 구조를 설계해 끝까지 이탈 없이 보게 만드는 편집." },
-        { videoId: "e_KaIr-JU_k", category: "푸드", title: "분위기부터 압도되는 상무지구 맛집", creator: "광주일번 인싸영감", desc: "매장 분위기를 첫 컷에서 각인시키는 광주 맛집 소개 영상." },
-        { videoId: "JRkYaUHjkzU", category: "홍보영상", title: "광주 리퍼브 창고 할인 매장 홍보", creator: "1분 광주맛집", desc: "가격 경쟁력을 핵심 메시지로 잡은 매장 홍보 숏폼." },
-        { videoId: "BM7rhHGTDbs", category: "비즈니스", title: "국산 생참치회 원물 소개", creator: "제대로농수산", desc: "원물의 규모와 신선도를 시각적으로 증명하는 농수산 유통 콘텐츠." },
+        { videoId: "gYeA97-rdbk", category: "비즈니스", title: "보트 출고하는 날, 선주님과 첫 항해", creator: "원다마린산업", desc: "출고 현장을 선주와 함께 담아 제품에 대한 신뢰를 보여주는 선박 제조사 브랜드 콘텐츠." },
+        { videoId: "2f4wo1po2MI", category: "푸드", title: "전복 손질부터 전복버터구이까지", creator: "바다다 장주선", desc: "집에서 바로 따라 할 수 있도록 손질 과정을 단계별로 보여주는 요리 콘텐츠." },
+        { videoId: "kmsxR9iq8Dg", category: "일상", title: "관광객이 끊이지 않는 담양 죽녹원", creator: "옥빈관 인숙이", desc: "3대째 담양 한정식집을 이어가는 사장님이 직접 소개하는 지역 명소 콘텐츠." },
         { videoId: "91koGLbtAdQ", category: "푸드", title: "광주에서 가장 매운 함흥식 냉면", creator: "광주일번 인싸영감", desc: "단정적 후킹 문장으로 시작해 클릭률을 높인 광주 맛집 콘텐츠." },
         { videoId: "6HE9piaR9zU", category: "홍보영상", title: "칭찬모아 서비스 홍보 영상", creator: "칭찬모아", desc: "타깃(원장)의 문제 상황에서 출발해 해결책을 제시하는 구성의 서비스 홍보 영상." },
         { videoId: "jFswrZtc4_I", category: "홍보영상", title: "안자고곱창 오픈 광고 영상", creator: "스커드", desc: "신규 오픈 매장의 인지도 확보를 목표로 제작한 광고 영상." },
         { videoId: "t3CiTdjY2hE", category: "푸드", title: "첨단 돌짜장 맛집 소개", creator: "1분 광주맛집", desc: "등장 컷의 임팩트로 초반 이탈을 잡은 숏폼 맛집 콘텐츠." },
         { videoId: "hAYRu6sdANA", category: "홍보영상", title: "올댓뷰티아카데미 광고 영상", creator: "스커드", desc: "교육 기관의 커리큘럼과 현장 분위기를 담은 광주 지역 광고 영상." },
         { videoId: "pp2CMg6DTGM", category: "일상", title: "덕자회·덕자찜 먹방", creator: "수드래곤형님", desc: "수산물 전문 크리에이터의 현장 먹방. 재료의 질감을 살린 촬영." },
-        { videoId: "5f7S8SULr3Y", category: "비즈니스", title: "100만원으로 시작해 억대 매출", creator: "성공인사이드", desc: "창업 스토리 인터뷰. 숫자와 전환점을 중심으로 편집한 비즈니스 콘텐츠." },
+        { videoId: "Y6qX9NDxAAM", category: "비즈니스", title: "남들은 안하는 일", creator: "인생역쩐", desc: "43살에 찾은 의외의 돈벌이. 인물의 전환점을 따라가며 편집한 비즈니스 인터뷰." },
         { videoId: "EWSLTiMcxUo", category: "푸드", title: "가족·연인과 가볼 나주 맛집", creator: "아직 무명감독이지만", desc: "방문 상황을 구체적으로 제안해 저장률을 높인 맛집 콘텐츠." },
         { videoId: "EHdhUTT_3ng", category: "비즈니스", title: "2대째 농사지은 나주 배 당도 검증", creator: "제대로농수산", desc: "검증 포맷으로 신뢰를 쌓는 농산물 브랜딩 콘텐츠." },
-        { videoId: "fbsRhxsvRUk", category: "비즈니스", title: "빚 1억, 28살 운동 인플루언서", creator: "성공인사이드", desc: "인물의 서사에 집중한 인터뷰 영상. 감정선을 따라가는 편집 구성." },
+        { videoId: "86w43p_3ND4", category: "비즈니스", title: "벤처기업인증 방법과 혜택 총정리", creator: "경영컨설턴트 주하준", desc: "대표라면 알아야 할 인증 제도를 한 편으로 정리한 정보형 비즈니스 콘텐츠." },
         { videoId: "6Y6ahn6hL1E", category: "푸드", title: "충장로 숨은 양꼬치 맛집", creator: "1분 광주맛집", desc: "골목 진입 컷으로 공간의 분위기를 먼저 전달한 광주 맛집 영상." },
       ],
     },
@@ -975,12 +972,12 @@ export const defaults = {
     seo: {
       title: "미디어 인사이트 칼럼 — 유튜브·숏폼 운영 노하우",
       description:
-        "유튜브 채널 성장, 숏폼 제작, 인플루언서 마케팅 노하우. 크리에이터 20명·누적 조회수 3억 1천만 회의 실제 운영 경험에서 나온 인사이트를 공유합니다.",
+        "유튜브 채널 성장, 숏폼 제작, 인플루언서 마케팅 노하우. 크리에이터 24명·누적 조회수 3억 1천만 회의 실제 운영 경험에서 나온 인사이트를 공유합니다.",
     },
     hero: {
       eyebrow: "Insights",
       headline: "미디어 인사이트",
-      subhead: "크리에이터 20명, 누적 조회수 3억 1천만 회의 운영 경험에서 나온 인사이트를 공유합니다.",
+      subhead: "크리에이터 24명, 누적 조회수 3억 1천만 회의 운영 경험에서 나온 인사이트를 공유합니다.",
     },
     detail: {
       backLabel: "칼럼 목록으로",

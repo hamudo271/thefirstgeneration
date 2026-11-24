@@ -147,9 +147,11 @@ const HeroSlider = ({ onPlay }) => {
   const total = slides.length;
   const paused = hovered || stopped || reduceMotion;
 
+  // heroSlides.stage pairs a video with each slide; older content falls back to the case list.
   const caseItems = cases?.items || [];
-  const stageItems = caseItems.filter((c) => !/쇼츠/.test(c.tag)).slice(0, Math.max(total, 1));
-  const short = caseItems.find((c) => /쇼츠/.test(c.tag));
+  const stageSource = heroSlides?.stage?.length ? heroSlides.stage : caseItems.filter((c) => !/쇼츠/.test(c.tag));
+  const stageItems = stageSource.slice(0, Math.max(total, 1));
+  const short = heroSlides?.short || caseItems.find((c) => /쇼츠/.test(c.tag));
 
   const go = useCallback((dir) => setIndex((i) => (i + dir + total) % total), [total]);
 

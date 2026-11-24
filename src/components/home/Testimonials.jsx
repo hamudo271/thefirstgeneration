@@ -56,7 +56,7 @@ const Testimonials = () => {
                 className="card-surface flex flex-col rounded-[28px] p-8"
               >
                 <Quote size={30} className="fill-accent-primary/15 text-accent-primary" aria-hidden />
-                <blockquote className="mt-5 flex-1 text-[15px] leading-[1.8] text-text-primary/80">{t.body}</blockquote>
+                <blockquote className="mt-5 flex-1 whitespace-pre-line text-[15px] leading-[1.8] text-text-primary/80">{t.body}</blockquote>
                 <figcaption className="mt-8 flex items-center justify-between border-t border-border-primary pt-5">
                   <span className="flex items-center gap-3">
                     <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent-primary/12 text-sm font-black text-accent-secondary">

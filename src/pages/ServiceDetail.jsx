@@ -10,6 +10,8 @@ const ServiceDetail = () => {
   const { id } = useParams();
   const { shared, services } = useContent('serviceDetail');
   const { footer } = useContent('global');
+  // 하단 CTA는 서비스 소개 페이지와 같은 home.finalCta를 공유
+  const { finalCta } = useContent('home');
   const data = services.items.find((s) => s.id === id);
 
   if (!data) {
@@ -25,6 +27,8 @@ const ServiceDetail = () => {
   }
 
   const others = services.items.filter((s) => s.id !== id);
+  // Some services quote per project — no pricing array means no pricing section or hero jump link.
+  const hasPricing = data.pricing?.length > 0;
 
   const scrollToPricing = (e) => {
     const el = document.getElementById('pricing');
@@ -66,9 +70,11 @@ const ServiceDetail = () => {
             </motion.p>
             <motion.div initial="hidden" animate="visible" variants={fadeInUp} className="mt-9 flex flex-wrap gap-3">
               <ButtonLink to="/contact" size="lg">{shared.ctaButton}</ButtonLink>
-              <ButtonLink href="#pricing" onClick={scrollToPricing} variant="outline" size="lg" arrow={false}>
-                {shared.pricingHeadline}
-              </ButtonLink>
+              {hasPricing && (
+                <ButtonLink href="#pricing" onClick={scrollToPricing} variant="outline" size="lg" arrow={false}>
+                  {shared.pricingHeadline}
+                </ButtonLink>
+              )}
             </motion.div>
           </div>
           <motion.div
@@ -153,39 +159,41 @@ const ServiceDetail = () => {
       )}
 
       {/* Pricing */}
-      <section id="pricing" className="scroll-mt-24 bg-surface-muted py-24 md:py-32">
-        <div className="mx-auto max-w-7xl px-6">
-          <SectionHeader eyebrow={shared.pricingEyebrow} headline={shared.pricingHeadline} center />
-          <motion.div
-            variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true }}
-            className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"
-          >
-            {data.pricing.map((plan, i) => (
-              <motion.div key={i} variants={fadeInUp} className="card-surface flex flex-col rounded-[28px] p-8 md:p-9">
-                <div className="flex items-start justify-between gap-4">
-                  <h3 className="text-xl font-black tracking-tight text-text-primary md:text-2xl">{plan.name}</h3>
-                  <span className="shrink-0 rounded-full bg-surface-muted px-3 py-1 text-xs font-bold text-text-secondary">{plan.vat}</span>
-                </div>
-                <div className="mt-6 border-b border-border-primary pb-7">
-                  <span className="text-gradient text-[2.4rem] font-black tracking-tight">{shared.currencySymbol}{plan.price}</span>
-                  <span className="ml-1 text-text-secondary">{shared.priceUnit}</span>
-                </div>
-                <ul className="mb-9 mt-7 flex-grow space-y-3">
-                  {plan.features.map((feature, j) => (
-                    <li key={j} className="flex items-start gap-3 text-[15px] text-text-secondary">
-                      <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-accent-primary" />
-                      <span>{feature.value}</span>
-                    </li>
-                  ))}
-                </ul>
-                <ButtonLink to="/contact" variant="dark" className="w-full justify-between">
-                  {shared.inquiryButton}
-                </ButtonLink>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
+      {hasPricing && (
+        <section id="pricing" className="scroll-mt-24 bg-surface-muted py-24 md:py-32">
+          <div className="mx-auto max-w-7xl px-6">
+            <SectionHeader eyebrow={shared.pricingEyebrow} headline={shared.pricingHeadline} center />
+            <motion.div
+              variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true }}
+              className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"
+            >
+              {data.pricing.map((plan, i) => (
+                <motion.div key={i} variants={fadeInUp} className="card-surface flex flex-col rounded-[28px] p-8 md:p-9">
+                  <div className="flex items-start justify-between gap-4">
+                    <h3 className="text-xl font-black tracking-tight text-text-primary md:text-2xl">{plan.name}</h3>
+                    <span className="shrink-0 rounded-full bg-surface-muted px-3 py-1 text-xs font-bold text-text-secondary">{plan.vat}</span>
+                  </div>
+                  <div className="mt-6 border-b border-border-primary pb-7">
+                    <span className="text-gradient text-[2.4rem] font-black tracking-tight">{shared.currencySymbol}{plan.price}</span>
+                    <span className="ml-1 text-text-secondary">{shared.priceUnit}</span>
+                  </div>
+                  <ul className="mb-9 mt-7 flex-grow space-y-3">
+                    {plan.features.map((feature, j) => (
+                      <li key={j} className="flex items-start gap-3 text-[15px] text-text-secondary">
+                        <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-accent-primary" />
+                        <span>{feature.value}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <ButtonLink to="/contact" variant="dark" className="w-full justify-between">
+                    {shared.inquiryButton}
+                  </ButtonLink>
+                </motion.div>
+              ))}
+            </motion.div>
+          </div>
+        </section>
+      )}
 
       {/* Service-specific FAQ — also feeds the FAQPage schema for this route */}
       {data.faq && (
@@ -236,7 +244,7 @@ const ServiceDetail = () => {
       )}
 
       <CTABand
-        headline={shared.ctaHeadline} subhead={shared.ctaSubhead} button={shared.ctaButton}
+        eyebrow={finalCta.eyebrow} headline={finalCta.headline} subhead={finalCta.closing} button={finalCta.button}
         secondary={footer?.ctaSecondary} secondaryTo={footer?.ctaSecondaryPath}
       />
     </div>

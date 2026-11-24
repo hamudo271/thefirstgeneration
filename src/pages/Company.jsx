@@ -1,19 +1,19 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Target, Zap, Users, BarChart3, Sparkles, Lightbulb } from 'lucide-react';
+import { Sparkles, Lightbulb } from 'lucide-react';
 import SEO from '../components/SEO';
 import { PageHero, SectionHeader, CTABand, fadeInUp, stagger } from '../components/common/ui.jsx';
 import CreatorGrid from '../components/common/CreatorGrid.jsx';
 import CreatorData from '../components/common/CreatorData.jsx';
 import { useContent } from '../context/ContentContext.jsx';
 
-const teamIcons = [Target, Zap, Users, BarChart3];
 const valueIcons = [Sparkles, Lightbulb];
 
 const Company = () => {
-  const { seo, hero, whyObsessed, teamwork, team, cta, figures } = useContent('company');
+  const { seo, hero, whyObsessed, teamwork, figures } = useContent('company');
   // 크리에이터 명단은 home.partners가 단일 소스 (FaqAccordion이 home.faq를 읽는 것과 동일 패턴)
-  const { partners } = useContent('home');
+  // 하단 CTA는 서비스 소개 페이지와 같은 home.finalCta를 공유
+  const { partners, finalCta } = useContent('home');
   const { footer } = useContent('global');
 
   const valueCards = [
@@ -105,41 +105,8 @@ const Company = () => {
         </div>
       </section>
 
-      {/* Team roles */}
-      <section className="bg-bg-primary py-24 md:py-32">
-        <div className="mx-auto max-w-7xl px-6">
-          <SectionHeader split eyebrow={team.eyebrow} headline={team.headline} accent="최고의 팀" />
-          <motion.div
-            variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true }}
-            className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5"
-          >
-            {team.members.map((member, i) => {
-              const Icon = teamIcons[i % teamIcons.length];
-              return (
-                <motion.div key={i} variants={fadeInUp} className="card-surface rounded-[28px] p-7 md:p-8">
-                  <div className="flex items-start justify-between">
-                    <span
-                      className={`flex h-12 w-12 items-center justify-center rounded-2xl ${
-                        i % 2 === 0 ? 'bg-brand-gradient' : 'bg-text-primary text-white'
-                      }`}
-                    >
-                      <Icon size={22} />
-                    </span>
-                    <span className="text-[2.4rem] font-black leading-none text-text-primary/[0.07]">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                  </div>
-                  <h3 className="mt-7 text-xl font-black tracking-tight text-text-primary">{member.role}</h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-text-secondary">{member.desc}</p>
-                </motion.div>
-              );
-            })}
-          </motion.div>
-        </div>
-      </section>
-
       <CTABand
-        headline={cta.headline} subhead={cta.subhead} button={cta.button}
+        eyebrow={finalCta.eyebrow} headline={finalCta.headline} subhead={finalCta.closing} button={finalCta.button}
         secondary={footer?.ctaSecondary} secondaryTo={footer?.ctaSecondaryPath}
       />
     </div>
