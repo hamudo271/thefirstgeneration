@@ -10,8 +10,9 @@ import { useContent } from '../../context/ContentContext.jsx';
  * page keeps its own background/spacing. `showCta` hides the contact button
  * where the form is already on the page.
  */
-const FaqAccordion = ({ className = '', showCta = true }) => {
-  const { faq } = useContent('home');
+const FaqAccordion = ({ faq: faqProp, className = '', showCta = true }) => {
+  const { faq: homeFaq } = useContent('home');
+  const faq = faqProp || homeFaq;
   const [open, setOpen] = useState(0);
   return (
     <section className={className} id="faq">

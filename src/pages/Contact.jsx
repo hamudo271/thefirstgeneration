@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { useSearchParams } from 'react-router-dom';
 import { Check, Info, CheckCircle2, Loader2, ArrowRight, ChevronDown } from 'lucide-react';
 import SEO from '../components/SEO';
 import { Eyebrow, Accented, fadeInUp } from '../components/common/ui.jsx';
@@ -40,7 +41,7 @@ const Field = ({ label, htmlFor, required, optionalBadge, children, className = 
 
 // Single-choice chips backed by real radio inputs (so FormData + native
 // `required` validation behave exactly like the old <select>).
-const ChoiceChips = ({ name, label, options, required }) => (
+const ChoiceChips = ({ name, label, options, required, defaultValue }) => (
   <fieldset>
     <legend className="mb-3 block text-sm font-bold text-text-primary">
       {label}
@@ -50,7 +51,7 @@ const ChoiceChips = ({ name, label, options, required }) => (
       {options.map((o) => (
         <label key={o.value} className="relative">
           <input
-            type="radio" name={name} value={o.value} required={required}
+            type="radio" name={name} value={o.value} required={required} defaultChecked={o.value === defaultValue}
             className="peer absolute inset-0 h-full w-full cursor-pointer appearance-none rounded-xl opacity-0"
           />
           <span className="flex items-center gap-1.5 rounded-xl border border-border-primary bg-bg-elevated px-4 py-2.5 text-sm font-semibold text-text-secondary transition-all peer-hover:border-text-primary/40 peer-checked:border-text-primary peer-checked:bg-text-primary peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-accent-primary/25">
@@ -100,6 +101,9 @@ const Contact = () => {
   const [error, setError] = useState('');
   const [phone, setPhone] = useState('');
   const [open, setOpen] = useState(null); // null until computed on the client
+  // ?service=web (from the /web page) preselects that chip; unknown values select nothing.
+  const [searchParams] = useSearchParams();
+  const presetService = searchParams.get('service') || undefined;
 
   useEffect(() => {
     const tick = () => setOpen(isOpenNow(aside?.hours));
@@ -288,7 +292,7 @@ const Contact = () => {
                   <div>
                     <StepTitle n={3} title={steps[2]} />
                     <div className="space-y-8">
-                      <ChoiceChips name="service" label={form.serviceLabel} options={form.serviceOptions} required />
+                      <ChoiceChips name="service" label={form.serviceLabel} options={form.serviceOptions} required defaultValue={presetService} />
                       <ChoiceChips name="budget" label={form.budgetLabel} options={form.budgetOptions} required />
                       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                         <Field label={form.reasonLabel} htmlFor="f-reason" required>

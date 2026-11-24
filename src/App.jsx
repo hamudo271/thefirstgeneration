@@ -9,6 +9,7 @@ import Portfolio from './pages/Portfolio';
 import Column from './pages/Column';
 import ColumnDetail from './pages/ColumnDetail';
 import Pricing from './pages/Pricing';
+import WebDev from './pages/WebDev';
 import Contact from './pages/Contact';
 import NotFound from './pages/NotFound';
 
@@ -31,6 +32,7 @@ function PublicSite() {
           <Route path="/company" element={<Company />} />
           <Route path="/service" element={<Service />} />
           <Route path="/service/:id" element={<ServiceDetail />} />
+          <Route path="/web" element={<WebDev />} />
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/contact" element={<Contact />} />
