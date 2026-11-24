@@ -147,15 +147,15 @@ export const defaults = {
     },
     partners: {
       eyebrow: "Our Creators",
-      headline: "지금까지 20명이 넘는\n크리에이터가 함께했습니다.",
-      accent: "20명이 넘는",
+      headline: "저희는 브랜드와 크리에이터를\n연결하는 미디어 파트너입니다.",
+      accent: "미디어 파트너",
       subhead: "카드를 누르면 각 크리에이터의 실제 채널로 이동합니다.",
       moreLabel: "회사 소개 보기",
       morePath: "/company",
       data: {
         eyebrow: "Creator Data",
-        title: "{channels}개 채널을\n직접 운영합니다.",
-        channelsLabel: "운영 채널",
+        title: "{channels}명의 크리에이터와\n함께하고 있습니다.",
+        channelsLabel: "함께하는 크리에이터",
         categoriesLabel: "콘텐츠 분야",
         platformLabel: "플랫폼 구성",
         topLabel: "팔로워 TOP 5",
@@ -264,7 +264,7 @@ export const defaults = {
         },
         {
           title: "더퍼스트제너레이션과 함께합니다",
-          desc: "20명의 소속 크리에이터 채널을 직접 운영하며 얻은 노하우로 클라이언트의 성장을 함께 고민합니다.",
+          desc: "20명의 소속 크리에이터와 함께하며 얻은 노하우로 클라이언트의 성장을 함께 고민합니다.",
         },
         {
           title: "실제 후기입니다",
