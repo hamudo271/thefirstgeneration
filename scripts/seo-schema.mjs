@@ -24,7 +24,7 @@ const f = defaults.global?.footer ?? {};
 const strip = (v = "", label) => String(v).replace(new RegExp(`^${label}:\\s*`, "i"), "").trim();
 const PHONE = strip(f.phone, "Tel");
 const EMAIL = strip(f.email, "E-mail");
-const ADDRESS = f.address || "광주광역시 서구 운천로 247 4층";
+const ADDRESS = f.address || "광주광역시 서구 매월2로15번길 16 매월종합상가 205동 3층 330호";
 const SAME_AS = (f.socials ?? []).map((s) => s.href).filter(Boolean);
 
 export const NAVER_MAP_URL = `https://map.naver.com/p/search/${encodeURIComponent(ADDRESS)}`;
@@ -43,7 +43,7 @@ export const localBusiness = {
     "광주광역시 서구에 위치한 MCN·영상 제작 기업. 유튜브 채널 운영 대행, 숏폼 영상 제작, 인플루언서 섭외, 기업 홍보 영상 제작을 제공합니다.",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "운천로 247 4층",
+    streetAddress: "매월2로15번길 16 매월종합상가 205동 3층 330호",
     addressLocality: "서구",
     addressRegion: "광주광역시",
     addressCountry: "KR",

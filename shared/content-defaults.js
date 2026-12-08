@@ -1464,7 +1464,7 @@ export const defaults = {
     seo: {
       title: "영상 제작 문의·견적 상담",
       description:
-        "광주 영상 제작·유튜브 채널 운영 상담 문의. 프로젝트 내용을 남겨주시면 담당자가 빠르게 연락드립니다. 광주광역시 서구 운천로 247, 010-5208-0048.",
+        "광주 영상 제작·유튜브 채널 운영 상담 문의. 프로젝트 내용을 남겨주시면 담당자가 빠르게 연락드립니다. 광주광역시 서구 매월2로15번길 16, 010-5208-0048.",
     },
     hero: {
       headline: "Contact Us",
@@ -1475,7 +1475,7 @@ export const defaults = {
       items: [
         { title: "Email", value: "dlwjdghks1107@naver.com" },
         { title: "Phone", value: "010-5208-0048" },
-        { title: "Address", value: "광주광역시 서구 운천로 247 4층" },
+        { title: "Address", value: "광주광역시 서구 매월2로15번길 16 매월종합상가 205동 3층 330호" },
         { title: "Business Hours", value: "Mon - Fri, 10:00 - 19:00" },
       ],
     },
@@ -1623,7 +1623,7 @@ export const defaults = {
         { type: "naver", label: "네이버 블로그", href: "https://blog.naver.com/thefirstmcn" },
       ],
       addressLabel: "Address",
-      address: "광주광역시 서구 운천로 247 4층",
+      address: "광주광역시 서구 매월2로15번길 16 매월종합상가 205동 3층 330호",
       contactLabel: "Contact",
       phone: "Tel: 010-5208-0048",
       email: "E-mail: dlwjdghks1107@naver.com",
