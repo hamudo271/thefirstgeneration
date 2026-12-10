@@ -9,9 +9,10 @@ const pad = (n) => String(n).padStart(2, '0');
  * Camera viewfinder HUD laid over the (dark) home hero: frame corners,
  * a blinking REC dot with a running 24fps timecode, exposure readout, and a
  * side scale whose marker follows the scroll through the hero.
+ * `caption` (the active slide's label) rides next to the timecode as a HUD datum.
  * Purely decorative — aria-hidden and pointer-events: none.
  */
-const Viewfinder = ({ labels, target }) => {
+const Viewfinder = ({ labels, target, caption }) => {
   const reduce = useReducedMotion();
   const tcRef = useRef(null);
   const { scrollYProgress } = useScroll({ target, offset: ['start start', 'end start'] });
@@ -55,6 +56,9 @@ const Viewfinder = ({ labels, target }) => {
         <span className="rec-dot h-2 w-2 rounded-full bg-[#ff3b30] shadow-[0_0_10px_rgba(255,59,48,0.8)]" />
         <span>{labels.rec}</span>
         <span ref={tcRef} className="tabular-nums text-white">00:00:00:00</span>
+        {caption && (
+          <span key={caption} className="hidden truncate border-l border-white/25 pl-3 text-accent-soft sm:inline">{caption}</span>
+        )}
       </div>
 
       {/* Exposure readout */}

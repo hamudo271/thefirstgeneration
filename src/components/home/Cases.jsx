@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Play } from 'lucide-react';
 import { fadeInUp, stagger, SectionHeader, TextLink } from '../common/ui.jsx';
 import { useContent } from '../../context/ContentContext.jsx';
+import YtThumb from './YtThumb.jsx';
 
 // Case showcase — horizontal snap carousel of real videos. `onPlay` opens the
 // shared lightbox.
@@ -27,7 +28,7 @@ const Cases = ({ onPlay }) => {
     const el = track.current;
     if (!el) return;
     const card = el.querySelector('[data-card]');
-    const step = card ? card.getBoundingClientRect().width + 20 : el.clientWidth * 0.8;
+    const step = card ? card.getBoundingClientRect().width + 24 : el.clientWidth * 0.8;
     el.scrollBy({ left: dir * step, behavior: 'smooth' });
   };
 
@@ -43,7 +44,6 @@ const Cases = ({ onPlay }) => {
       <div className="mx-auto max-w-7xl px-6">
         <SectionHeader
           split
-          eyebrow={cases.eyebrow}
           headline={cases.headline}
           accent={cases.accent}
           subhead={cases.subhead}
@@ -68,47 +68,45 @@ const Cases = ({ onPlay }) => {
         ref={track}
         onScroll={update}
         variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-80px' }}
-        className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-4 [padding-inline:max(1.5rem,calc((100vw-80rem)/2+1.5rem))] [scroll-padding-inline:max(1.5rem,calc((100vw-80rem)/2+1.5rem))]"
+        className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto md:gap-6 scroll-smooth pb-4 [padding-inline:max(1.5rem,calc((100vw-80rem)/2+1.5rem))] [scroll-padding-inline:max(1.5rem,calc((100vw-80rem)/2+1.5rem))]"
       >
         {cases.items.map((c, i) => (
           <motion.article
             key={c.videoId + i}
             data-card
             variants={fadeInUp}
-            className="w-[82%] shrink-0 snap-start sm:w-[46%] lg:w-[calc((80rem-3rem-2.5rem)/3)]"
+            className="w-[84%] shrink-0 snap-start sm:w-[48%] lg:w-[calc((80rem-3rem-3rem)/2.5)]"
           >
             <button
               onClick={() => onPlay(c.videoId)}
               className="group block w-full text-left"
               aria-label={`${c.title || c.tag} — ${cases.playLabel}`}
             >
-              <div className="rounded-[28px] bg-bg-elevated p-3 shadow-[var(--shadow-card)] transition-shadow duration-500 group-hover:shadow-[var(--shadow-lift)]">
-                <div className="relative aspect-video overflow-hidden rounded-[20px] bg-black">
-                  <img
-                    src={`https://img.youtube.com/vi/${c.videoId}/hqdefault.jpg`}
-                    alt=""
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <span className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-                  <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/20 ring-1 ring-white/40 backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:bg-accent-primary">
-                    <Play size={20} className="ml-0.5 fill-white text-white" />
+              <div className="relative aspect-video overflow-hidden rounded-[22px] bg-ink shadow-[0_2px_4px_rgba(11,16,32,0.06),0_28px_50px_-30px_rgba(11,16,32,0.55)] transition-shadow duration-500 group-hover:shadow-[0_2px_4px_rgba(11,16,32,0.06),0_40px_70px_-34px_rgba(11,16,32,0.7)] md:rounded-[26px]">
+                <YtThumb
+                  id={c.videoId}
+                  className="h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.06]"
+                />
+                <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-black/25" />
+                {c.creator && (
+                  <span className="absolute left-3.5 top-3.5 rounded-full bg-black/45 px-3 py-1.5 text-xs font-bold text-white ring-1 ring-white/15 backdrop-blur-md md:left-4 md:top-4">
+                    {c.creator}
                   </span>
-                </div>
-              </div>
-              <div className="px-2 pt-5">
-                <p className="text-sm text-text-secondary">
-                  {[c.creator, c.tag].filter(Boolean).join(' · ')}
-                </p>
-                {c.title && (
-                  <h3 className="mt-1.5 line-clamp-1 text-lg font-bold tracking-tight text-text-primary transition-colors group-hover:text-accent-secondary">
-                    {c.title}
-                  </h3>
                 )}
-                <span className="mt-3 inline-block border-b border-text-primary pb-0.5 text-sm font-bold text-text-primary">
-                  {cases.playLabel}
+                <span className="absolute bottom-3.5 right-3.5 flex h-12 w-12 items-center justify-center rounded-full bg-white text-ink shadow-lg transition-all duration-300 group-hover:scale-110 group-hover:bg-accent-primary md:bottom-4 md:right-4 md:h-14 md:w-14">
+                  <Play size={19} className="ml-0.5 fill-current" />
                 </span>
+                {c.tag && (
+                  <span className="absolute bottom-4 left-4 text-[11px] font-bold uppercase tracking-[0.16em] text-accent-soft md:bottom-5 md:left-5">
+                    {c.tag}
+                  </span>
+                )}
               </div>
+              {c.title && (
+                <h3 className="mt-5 line-clamp-2 px-1 text-[17px] font-bold leading-snug tracking-tight text-text-primary transition-colors duration-300 group-hover:text-accent-secondary md:text-xl">
+                  {c.title}
+                </h3>
+              )}
             </button>
           </motion.article>
         ))}

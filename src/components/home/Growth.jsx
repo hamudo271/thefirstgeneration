@@ -1,7 +1,7 @@
-import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { CheckCircle2, FileText, Scissors, Smartphone } from 'lucide-react';
-import { SectionHeader, Chip, fadeInUp, stagger, EASE_STANDARD } from '../common/ui.jsx';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
+import { ArrowRight, Check, FileText, Scissors, Smartphone } from 'lucide-react';
+import { SectionHeader, EASE_STANDARD } from '../common/ui.jsx';
 import { useContent } from '../../context/ContentContext.jsx';
 
 // ── Mini visuals, one per step (decorative) ─────────────────────────────
@@ -22,7 +22,10 @@ const PlanVisual = () => (
     </div>
     <div className="mt-4 flex flex-wrap gap-1.5">
       {['데이터 분석', '소재 발굴', '원스톱'].map((t) => (
-        <span key={t} className="rounded-full bg-accent-primary px-2.5 py-1 text-[10px] font-bold text-accent-ink">✓ {t}</span>
+        <span key={t} className="inline-flex items-center gap-1 rounded-full bg-accent-primary px-2.5 py-1 text-[10px] font-bold text-accent-ink">
+          <Check size={10} strokeWidth={3.2} />
+          {t}
+        </span>
       ))}
     </div>
   </div>
@@ -80,7 +83,7 @@ const EditVisual = () => (
 const ShortsVisual = () => (
   <div className="mx-auto flex w-[82%] items-center justify-center gap-2.5">
     <span className="flex aspect-video w-[44%] items-center justify-center rounded-xl bg-text-primary text-[10px] font-bold text-white/70">LONG</span>
-    <span className="text-lg font-black text-accent-secondary">→</span>
+    <ArrowRight size={18} strokeWidth={2.6} className="shrink-0 text-accent-secondary" />
     {[0, 1, 2].map((i) => (
       <span
         key={i}
@@ -116,54 +119,103 @@ const QuotaVisual = () => {
 };
 
 const VISUALS = [PlanVisual, ProbabilityVisual, EditVisual, ShortsVisual, QuotaVisual];
-// Bento spans on a 6-col grid: two wide cards, then three.
-const SPANS = ['lg:col-span-3', 'lg:col-span-3', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-2'];
 
-// Growth steps — bento of five cards
+// The stage the visual sits on — warm paper, faint grid, a frame counter.
+const Stage = ({ index, total, children, className = '' }) => (
+  <div className={`relative flex items-center overflow-hidden rounded-[28px] bg-gradient-to-br from-[#fff6dc] via-[#faf7ef] to-surface-muted ring-1 ring-black/[0.04] ${className}`}>
+    <div className="bg-grid absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_at_center,#000_35%,transparent_80%)]" />
+    <span className="absolute left-5 top-4 text-xs font-bold tabular-nums tracking-[0.14em] text-accent-secondary/80">
+      {String(index + 1).padStart(2, '0')}
+      <span className="text-text-secondary/45"> / {String(total).padStart(2, '0')}</span>
+    </span>
+    <div aria-hidden className="relative w-full">{children}</div>
+  </div>
+);
+
+// One step on the right-hand rail. Reports itself as active when it crosses
+// the middle of the viewport, which drives the sticky visual on the left.
+const Step = ({ item, index, active, onActive }) => {
+  const ref = useRef(null);
+  const inView = useInView(ref, { margin: '-45% 0px -45% 0px' });
+  useEffect(() => {
+    if (inView) onActive(index);
+  }, [inView, index, onActive]);
+  const Visual = VISUALS[index % VISUALS.length];
+  return (
+    <li
+      ref={ref}
+      className={`border-t border-border-primary py-10 transition-opacity duration-500 first:border-t-0 first:pt-0 md:py-14 lg:min-h-[52vh] lg:py-16 ${
+        active ? 'lg:opacity-100' : 'lg:opacity-45'
+      }`}
+    >
+      {/* Phones and tablets get the visual inline */}
+      <Stage index={index} total={VISUALS.length} className="mb-8 h-52 lg:hidden">
+        <Visual />
+      </Stage>
+      <span className="text-sm font-bold text-accent-secondary">{item.step}</span>
+      <h3 className="mt-3 text-[1.55rem] font-black leading-[1.25] tracking-[-0.03em] text-text-primary [text-wrap:balance] md:text-[2.1rem]">
+        {item.title}
+      </h3>
+      <ul className="mt-6 space-y-3">
+        {item.desc.map((line, j) => (
+          <li key={j} className="flex items-start gap-3 text-[15px] leading-relaxed text-text-secondary md:text-[17px]">
+            <span className="mt-[0.7em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent-primary" aria-hidden />
+            <span>{line.value}</span>
+          </li>
+        ))}
+      </ul>
+    </li>
+  );
+};
+
+// Growth steps — sticky stage on the left, the five steps scroll past on the right.
 const Growth = () => {
   const { growth } = useContent('home');
+  const reduce = useReducedMotion();
+  const [active, setActive] = useState(0);
+  const onActive = useCallback((i) => setActive(i), []);
+  const steps = growth.steps;
+  const Visual = VISUALS[active % VISUALS.length];
+
   return (
     <section className="bg-bg-primary py-24 md:py-32">
-      <div className="mx-auto max-w-7xl px-6">
-        <SectionHeader split eyebrow={growth.eyebrow} headline={growth.headline} accent="성장" subhead={growth.subhead} />
-        <motion.div
-          variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-60px' }}
-          className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-6"
-        >
-          {growth.steps.map((item, i) => {
-            const Visual = VISUALS[i % VISUALS.length];
-            return (
-              <motion.article
-                key={item.step}
-                variants={fadeInUp}
-                className={`card-surface group flex flex-col overflow-hidden rounded-[28px] ${SPANS[i] || 'lg:col-span-2'} ${
-                  i === growth.steps.length - 1 && growth.steps.length % 2 === 1 ? 'md:col-span-2 lg:col-span-2' : ''
-                }`}
-              >
-                <div className="relative flex h-48 items-center overflow-hidden bg-gradient-to-br from-[#fff8e6] via-surface-muted to-surface-muted">
-                  <div className="bg-grid absolute inset-0 opacity-40" />
-                  <div aria-hidden className="relative w-full transition-transform duration-500 group-hover:-translate-y-1">
+      <div className="mx-auto grid max-w-7xl gap-6 px-6 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-5">
+          <div className="lg:sticky lg:top-28">
+            <SectionHeader headline={growth.headline} accent="성장" subhead={growth.subhead} className="mb-10! lg:mb-12!" />
+            <div className="hidden lg:block">
+              <Stage index={active} total={steps.length} className="h-[min(56vh,460px)]">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={active}
+                    initial={reduce ? false : { opacity: 0, y: 18, filter: 'blur(8px)' }}
+                    animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                    exit={reduce ? undefined : { opacity: 0, y: -14, filter: 'blur(8px)' }}
+                    transition={{ duration: 0.45, ease: EASE_STANDARD }}
+                    className="origin-center scale-[1.3]"
+                  >
                     <Visual />
-                  </div>
-                </div>
-                <div className="flex flex-1 flex-col p-7 md:p-8">
-                  <Chip className="self-start">{item.step}</Chip>
-                  <h3 className="mt-4 text-xl font-black leading-snug tracking-tight text-text-primary md:text-[1.35rem]">
-                    {item.title}
-                  </h3>
-                  <ul className="mt-5 space-y-2.5">
-                    {item.desc.map((line, j) => (
-                      <li key={j} className="flex items-start gap-2.5 text-[15px] leading-relaxed text-text-secondary">
-                        <CheckCircle2 size={17} className="mt-[3px] shrink-0 text-accent-primary" />
-                        <span>{line.value}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </motion.article>
-            );
-          })}
-        </motion.div>
+                  </motion.div>
+                </AnimatePresence>
+              </Stage>
+              {/* Step ticks under the stage */}
+              <div className="mt-5 flex gap-1.5" aria-hidden>
+                {steps.map((s, i) => (
+                  <span
+                    key={s.step}
+                    className={`h-1 flex-1 rounded-full transition-colors duration-500 ${i <= active ? 'bg-accent-primary' : 'bg-border-primary'}`}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <ol className="lg:col-span-7 lg:pt-2">
+          {steps.map((item, i) => (
+            <Step key={item.step} item={item} index={i} active={i === active} onActive={onActive} />
+          ))}
+        </ol>
       </div>
     </section>
   );

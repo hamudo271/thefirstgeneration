@@ -1,50 +1,26 @@
-import React, { useId } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import React from 'react';
+import { motion } from 'framer-motion';
 import { ShieldCheck, Sprout } from 'lucide-react';
-import { fadeInUp, stagger, Accented, EASE_STANDARD } from '../common/ui.jsx';
+import { fadeInUp, stagger, Accented } from '../common/ui.jsx';
 import { useContent } from '../../context/ContentContext.jsx';
 
-const R = 46;
-const C = 2 * Math.PI * R;
+// One promise figure: oversized tabular number, gold unit, quiet label.
+// Hairline dividers: a 2×2 grid on phones, one row of four from md up.
+const divider = (i) =>
+  [i % 2 ? 'border-l' : '', i > 1 ? 'border-t md:border-t-0' : '', i === 2 ? 'md:border-l' : ''].join(' ');
 
-// Circular gauge that fills to `ring` percent once scrolled into view.
-const Ring = ({ value, unit, ring = 100, label }) => {
-  const reduce = useReducedMotion();
-  const gid = useId();
-  const offset = C * (1 - Math.min(100, ring) / 100);
-  return (
-    <motion.div
-      variants={fadeInUp}
-      className="group rounded-[24px] border border-white/10 bg-white/[0.04] px-5 pb-6 pt-7 text-center backdrop-blur transition-colors duration-500 hover:border-accent-primary/40"
-    >
-      <div className="relative mx-auto h-28 w-28 md:h-32 md:w-32">
-        <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90" aria-hidden>
-          <defs>
-            <linearGradient id={gid} x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="var(--accent-soft)" />
-              <stop offset="100%" stopColor="var(--accent-secondary)" />
-            </linearGradient>
-          </defs>
-          <circle cx="50" cy="50" r={R} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="5" />
-          <motion.circle
-            cx="50" cy="50" r={R} fill="none" stroke={`url(#${gid})`} strokeWidth="5" strokeLinecap="round"
-            strokeDasharray={C}
-            initial={reduce ? false : { strokeDashoffset: C }}
-            whileInView={{ strokeDashoffset: offset }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.4, ease: EASE_STANDARD }}
-            style={reduce ? { strokeDashoffset: offset } : undefined}
-          />
-        </svg>
-        <span className="absolute inset-0 flex items-center justify-center">
-          <span className="text-[2rem] font-black leading-none tracking-tight text-white md:text-[2.4rem]">{value}</span>
-          <span className="ml-0.5 mt-2 text-sm font-bold text-accent-soft">{unit}</span>
-        </span>
-      </div>
-      <p className="mt-4 text-sm font-semibold text-white/65">{label}</p>
-    </motion.div>
-  );
-};
+const Figure = ({ value, unit, label, index }) => (
+  <motion.div
+    variants={fadeInUp}
+    className={`flex flex-col-reverse border-white/10 px-5 py-8 md:px-8 md:py-10 ${divider(index)}`}
+  >
+    <p className="mt-3 text-sm font-semibold leading-snug text-white/55 md:text-[15px]">{label}</p>
+    <p className="text-[3.2rem] font-extrabold leading-none tracking-[-0.045em] text-white tabular-nums md:text-[4.6rem]">
+      {value}
+      <span className="ml-1 text-[0.36em] font-bold tracking-normal text-accent-soft">{unit}</span>
+    </p>
+  </motion.div>
+);
 
 // Safety — "안심하셔도 좋습니다" as an ink panel with gauges + two promises
 const Safety = () => {
@@ -85,23 +61,23 @@ const Safety = () => {
           {metrics.length > 0 && (
             <motion.div
               variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true }}
-              className="mx-auto grid max-w-5xl grid-cols-2 gap-3 md:grid-cols-4 md:gap-4"
+              className="mx-auto grid max-w-6xl grid-cols-2 border-y border-white/10 md:grid-cols-4"
             >
-              {metrics.map((m) => (
-                <Ring key={m.label} {...m} />
+              {metrics.map((m, i) => (
+                <Figure key={m.label} {...m} index={i} />
               ))}
             </motion.div>
           )}
 
-          <div className="mx-auto mt-4 grid max-w-5xl grid-cols-1 gap-3 md:mt-5 md:grid-cols-2 md:gap-4">
+          <div className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-10 md:mt-16 md:grid-cols-2 md:gap-14">
             {cards.map((c) => (
               <motion.div
                 key={c.title}
                 initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}
-                className="flex gap-5 rounded-[24px] border border-white/10 bg-white/[0.04] p-7 md:p-8"
+                className="flex gap-5 px-1 md:px-8"
               >
-                <span className="bg-brand-gradient flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl">
-                  <c.icon size={22} />
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-accent-soft/40 text-accent-soft">
+                  <c.icon size={21} strokeWidth={1.9} />
                 </span>
                 <div>
                   <h3 className="text-lg font-bold text-white md:text-xl">{c.title}</h3>

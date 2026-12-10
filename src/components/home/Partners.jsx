@@ -12,14 +12,13 @@ const Partners = () => {
       <div className="mx-auto max-w-7xl px-6">
         <SectionHeader
           split
-          eyebrow={partners.eyebrow}
           headline={partners.headline}
           accent={partners.accent}
           subhead={partners.subhead}
           action={partners.morePath && <TextLink to={partners.morePath}>{partners.moreLabel}</TextLink>}
         />
         <CreatorData items={partners.items} labels={partners.data} />
-        <CreatorGrid items={partners.items} />
+        <CreatorGrid items={partners.items} compact />
       </div>
     </section>
   );

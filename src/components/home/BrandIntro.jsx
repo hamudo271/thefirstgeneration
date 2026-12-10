@@ -1,56 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
+import CountUp from './CountUp.jsx';
 import { motion, useReducedMotion } from 'framer-motion';
 import { User, X, Check } from 'lucide-react';
-import { fadeInUp, stagger, Accented, EASE_STANDARD, Eyebrow } from '../common/ui.jsx';
+import { fadeInUp, stagger, Accented, EASE_STANDARD } from '../common/ui.jsx';
 import { useContent } from '../../context/ContentContext.jsx';
-
-// Count-up: animates the leading number from 0 → target the first time the
-// card scrolls into view, preserving any suffix like "억+", "명", "만", "위".
-const CountUp = ({ value }) => {
-  const match = String(value).match(/^([\d.]+)(.*)$/);
-  const target = match ? parseFloat(match[1]) : null;
-  const suffix = match ? match[2] : '';
-  const decimals = match && match[1].includes('.') ? 1 : 0;
-  const ref = useRef(null);
-  const [display, setDisplay] = useState(target != null ? (0).toFixed(decimals) : value);
-
-  useEffect(() => {
-    if (target == null) return undefined;
-    const el = ref.current;
-    if (!el) return undefined;
-    // Respect reduced-motion (and act as a safety net): show the final value at once.
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-      setDisplay(target.toFixed(decimals));
-      return undefined;
-    }
-    let raf;
-    let started = false;
-    const obs = new IntersectionObserver(
-      (entries) => {
-        if (!entries[0].isIntersecting || started) return;
-        started = true;
-        obs.disconnect();
-        const duration = 1400;
-        const start = performance.now();
-        const tick = (now) => {
-          const p = Math.min(1, (now - start) / duration);
-          const eased = 1 - Math.pow(1 - p, 3); // easeOutCubic
-          setDisplay((target * eased).toFixed(decimals));
-          if (p < 1) raf = requestAnimationFrame(tick);
-        };
-        raf = requestAnimationFrame(tick);
-      },
-      { threshold: 0.4 }
-    );
-    obs.observe(el);
-    return () => {
-      obs.disconnect();
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, [target, decimals]);
-
-  return <span ref={ref}>{target == null ? value : `${display}${suffix}`}</span>;
-};
 
 // "Pretty only" vs "growth" — the argument behind the numbers.
 const Compare = ({ compare }) => {
@@ -226,12 +179,9 @@ const BrandIntro = () => {
   const [views, creators, followers, rank, ...extra] = brandIntro.stats;
 
   return (
-    <section className="relative overflow-hidden bg-bg-primary pb-28 pt-10 md:pb-36 md:pt-14">
+    <section className="relative overflow-hidden bg-bg-primary pb-28 pt-16 md:pb-36 md:pt-24">
       <div className="relative z-10 mx-auto max-w-7xl px-6">
         {/* Editorial header */}
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="mb-6">
-          <Eyebrow>{brandIntro.eyebrow}</Eyebrow>
-        </motion.div>
         <motion.h2
           initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}
           className="text-[2.05rem] font-black leading-[1.14] tracking-[-0.035em] text-text-primary md:text-[3.4rem] lg:text-[4.3rem]"

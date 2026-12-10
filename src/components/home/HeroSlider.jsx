@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { useContent } from '../../context/ContentContext.jsx';
-import { EASE_STANDARD, Eyebrow, ButtonLink, TextLink } from '../common/ui.jsx';
+import { EASE_STANDARD, ButtonLink, TextLink } from '../common/ui.jsx';
 import Viewfinder from './Viewfinder.jsx';
 
 const AUTOPLAY_MS = 6500;
@@ -130,6 +130,44 @@ const Stage = ({ items, short, index, onSelect, onPlay }) => {
   );
 };
 
+// "3.1억+" → ["3.1", "억+"]. Shown final on first paint (and in the prerendered HTML).
+const splitFigure = (v) => {
+  const m = String(v).match(/^([\d.,]+)(.*)$/);
+  return m ? [m[1], m[2]] : [v, ''];
+};
+
+// Bottom-of-hero proof band: big tabular figures, gold units, hairline dividers.
+const ProofBand = ({ stats, note }) => (
+  <div className="relative z-10 border-t border-white/10 bg-ink/40 backdrop-blur-[2px]">
+    <motion.dl
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.9, delay: 0.35, ease: EASE_STANDARD }}
+      className="mx-auto grid max-w-7xl grid-cols-2 px-6 lg:grid-cols-4"
+    >
+      {stats.map((st, i) => (
+        <div
+          key={st.label}
+          className={`flex flex-col-reverse py-6 md:py-8 ${i % 2 ? 'pl-5 md:pl-8' : 'pr-5 md:pr-8'} ${
+            i % 2 ? 'border-l border-white/10' : ''
+          } ${i > 1 ? 'border-t border-white/10 lg:border-t-0' : ''} ${
+            i === 2 ? 'lg:border-l lg:pl-8' : ''
+          } ${i > 0 ? 'lg:pl-8' : ''}`}
+        >
+          <dt className="mt-3 text-[13px] font-semibold text-white/55 md:text-sm">{st.label}</dt>
+          <dd className="text-[2.1rem] font-extrabold leading-none tracking-[-0.04em] text-white tabular-nums sm:text-[2.6rem] lg:text-[3.1rem]">
+            {splitFigure(st.value)[0]}
+            <span className="ml-1 text-[0.42em] font-bold tracking-normal text-accent-soft">{splitFigure(st.value)[1]}</span>
+          </dd>
+        </div>
+      ))}
+    </motion.dl>
+    {note && (
+      <p className="mx-auto max-w-7xl px-6 pb-5 text-[11px] text-white/35 md:-mt-2 md:text-xs">{note}</p>
+    )}
+  </div>
+);
+
 const HeroSlider = ({ onPlay }) => {
   const { heroSlides, brandIntro, cases } = useContent('home');
   const slides = heroSlides?.items || [];
@@ -174,10 +212,10 @@ const HeroSlider = ({ onPlay }) => {
   }, [bgVideo]);
 
   if (total === 0) return null;
-  const trust = (brandIntro?.stats || []).slice(0, 3);
+  const proof = (brandIntro?.stats || []).slice(0, 4);
 
   return (
-    <section ref={sectionRef} className="relative overflow-hidden bg-ink lg:flex lg:min-h-[760px] lg:items-center xl:min-h-screen">
+    <section ref={sectionRef} className="relative flex flex-col overflow-hidden bg-ink lg:min-h-[820px] xl:min-h-screen">
       {/* Background video, heavily dimmed so the stage reads first */}
       {bgVideo && (
         <video
@@ -202,9 +240,11 @@ const HeroSlider = ({ onPlay }) => {
         }}
       />
       <div className="dot-grid absolute inset-0 opacity-25 [mask-image:linear-gradient(to_bottom,#000,transparent_85%)]" />
-      <Viewfinder labels={heroSlides.viewfinder} target={sectionRef} />
+      {/* Frame area — the viewfinder HUD frames the copy + stage, the proof band sits below it */}
+      <div className="relative flex flex-1 flex-col">
+        <Viewfinder labels={heroSlides.viewfinder} target={sectionRef} caption={slides[index]?.eyebrow} />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-14 px-6 pb-24 pt-32 md:pt-36 lg:grid-cols-12 lg:gap-10 lg:pb-28 lg:pt-32">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl flex-1 items-center gap-14 px-6 pb-14 pt-32 md:pt-36 lg:grid-cols-12 lg:gap-10 lg:pb-16 lg:pt-32">
         {/* Copy */}
         <div
           className="min-w-0 lg:col-span-6"
@@ -225,7 +265,6 @@ const HeroSlider = ({ onPlay }) => {
                     on ? 'visible translate-y-0 opacity-100 blur-0' : 'invisible translate-y-4 opacity-0 blur-[6px]'
                   }`}
                 >
-                  <Eyebrow tone="dark" className="mb-6">{sl.eyebrow}</Eyebrow>
                   <Title className="text-[1.8rem] font-black leading-[1.16] tracking-[-0.035em] text-white sm:text-5xl lg:text-[3.2rem]">
                     {renderTitle(sl.title, sl.accent)}
                   </Title>
@@ -241,19 +280,6 @@ const HeroSlider = ({ onPlay }) => {
             <ButtonLink to="/contact" size="lg">{heroSlides.ctaPrimary}</ButtonLink>
             <TextLink to="/portfolio" tone="dark">{heroSlides.ctaSecondary}</TextLink>
           </div>
-
-          {trust.length > 0 && (
-            <ul className="mt-9 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-white/50">
-              {trust.map((s, i) => (
-                <li key={s.label} className="flex items-center gap-4">
-                  {i > 0 && <span className="h-1 w-1 rounded-full bg-white/25" aria-hidden />}
-                  <span>
-                    {s.label} <strong className="font-bold text-white/90">{s.value}</strong>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
 
           {/* Slide controls */}
           <div className="mt-10 flex items-center gap-4">
@@ -309,6 +335,10 @@ const HeroSlider = ({ onPlay }) => {
           </motion.div>
         )}
       </div>
+      </div>
+
+      {/* Proof band — the numbers that answer "why them?" before the first scroll */}
+      {proof.length > 0 && <ProofBand stats={proof} note={brandIntro?.proofNote} />}
     </section>
   );
 };

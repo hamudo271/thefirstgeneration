@@ -82,7 +82,6 @@ const CameraStatement = () => {
   if (reduce) {
     return (
       <section className="bg-ink px-6 py-28 text-center md:py-36">
-        <p className="mb-6 font-mono text-xs font-semibold tracking-[0.24em] text-accent-soft">{statement.eyebrow}</p>
         <p className="mx-auto max-w-5xl text-4xl font-extrabold leading-[1.18] tracking-tight text-white [text-wrap:balance] [word-break:keep-all] md:text-6xl">
           {lines.map((line, li) => (
             <span key={li} className="block [text-wrap:balance]">
@@ -97,8 +96,11 @@ const CameraStatement = () => {
   }
 
   return (
-    <section ref={ref} className="relative h-[200vh] bg-[linear-gradient(to_bottom,var(--ink)_50%,var(--bg-primary)_50%)] lg:h-[240vh]">
-      <div className="sticky top-0 flex h-screen items-center justify-center overflow-hidden bg-bg-primary">
+    // The section overlaps the next one by one screen (-mb-[100vh]) and its panel
+    // has no fill, so when the blades part they reveal BrandIntro itself — no
+    // empty white screen between the interlude and the next section.
+    <section ref={ref} className="pointer-events-none relative z-20 -mb-[100vh] h-[200vh] lg:h-[240vh]">
+      <div className="sticky top-0 flex h-screen items-center justify-center overflow-hidden">
         {/* Iris blades — closed, they ARE the dark backdrop; they part to reveal the white next scene */}
         <motion.svg
           aria-hidden
@@ -142,7 +144,6 @@ const CameraStatement = () => {
 
         {/* Statement — pulls focus word by word */}
         <motion.div className="relative z-10 mx-auto max-w-6xl px-6 text-center" style={{ opacity: fadeOut }}>
-          <p className="mb-8 font-mono text-xs font-semibold tracking-[0.24em] text-accent-soft md:mb-10">{statement.eyebrow}</p>
           <p className="text-[2rem] font-extrabold leading-[1.18] tracking-tight [text-wrap:balance] [word-break:keep-all] sm:text-5xl md:text-6xl lg:text-[5.4rem]">
             {lines.map((line, li) => (
               <span key={li} className="block [text-wrap:balance]">

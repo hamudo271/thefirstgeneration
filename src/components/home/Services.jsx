@@ -5,7 +5,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { fadeInUp, stagger, SectionHeader, TextLink } from '../common/ui.jsx';
 import { useContent } from '../../context/ContentContext.jsx';
 
-// Services — 2×2 cards. Sourced from serviceDetail.services so cards stay in
+// Services — editorial rows (title · what it is · a small frame of the work). Sourced from serviceDetail.services so cards stay in
 // sync with the Service Detail pages they link to.
 const Services = () => {
   const { services } = useContent('serviceDetail');
@@ -16,47 +16,46 @@ const Services = () => {
       <div className="mx-auto max-w-7xl px-6">
         <SectionHeader
           split
-          eyebrow={intro.eyebrow}
           headline={intro.headline}
           accent={intro.accent}
           subhead={intro.subhead}
           action={<TextLink to="/service">{intro.moreLabel}</TextLink>}
         />
-        <motion.div
+        <motion.ul
           variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-60px' }}
-          className="grid grid-cols-1 gap-5 md:grid-cols-2"
+          className="border-b border-border-primary"
         >
-          {items.map((s, i) => (
-            <motion.div key={s.id} variants={fadeInUp}>
+          {items.map((s) => (
+            <motion.li key={s.id} variants={fadeInUp} className="border-t border-border-primary">
               <Link
                 to={`/service/${s.id}`}
-                className="card-surface group flex h-full flex-col overflow-hidden rounded-[28px] p-3"
+                className="group relative isolate grid grid-cols-[1fr_auto] items-center gap-x-5 gap-y-4 py-7 md:grid-cols-12 md:gap-x-8 md:py-9"
               >
-                <div className="flex items-start justify-between gap-6 px-5 pb-6 pt-6 md:px-6 md:pt-7">
-                  <div>
-                    <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent-secondary">
-                      {String(i + 1).padStart(2, '0')} · {s.subtitle}
-                    </span>
-                    <h3 className="mt-2.5 text-2xl font-black tracking-tight text-text-primary md:text-[1.7rem]">{s.title}</h3>
-                    <p className="mt-2.5 max-w-md text-[15px] leading-relaxed text-text-secondary">{s.desc}</p>
-                  </div>
-                  <span className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border-primary text-text-primary transition-all duration-300 group-hover:border-transparent group-hover:bg-accent-primary group-hover:text-accent-ink">
-                    <ArrowUpRight size={19} />
-                  </span>
+                {/* Hover wash that bleeds slightly past the column */}
+                <span
+                  aria-hidden
+                  className="absolute -inset-x-4 inset-y-0 -z-10 rounded-[24px] bg-surface-muted opacity-0 transition-opacity duration-300 group-hover:opacity-100 md:-inset-x-6"
+                />
+                <div className="min-w-0 md:col-span-5">
+                  <h3 className="text-[1.45rem] font-black leading-tight tracking-[-0.03em] text-text-primary transition-transform duration-300 group-hover:translate-x-1 md:text-[2.1rem]">
+                    {s.title}
+                  </h3>
+                  <p className="mt-2 text-[11px] font-bold uppercase tracking-[0.16em] text-accent-secondary">{s.subtitle}</p>
                 </div>
-                <div className="relative mt-auto aspect-[16/8] overflow-hidden rounded-[20px] bg-surface-muted">
+                <div className="relative h-20 w-24 overflow-hidden rounded-2xl bg-surface-muted md:order-last md:col-span-2 md:h-24 md:w-full">
                   <img
-                    src={s.heroImage} alt={s.title} loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    src={s.heroImage} alt="" loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
-                  <span className="absolute bottom-4 left-4 rounded-full bg-white/90 px-3.5 py-1.5 text-xs font-bold text-text-primary backdrop-blur">
-                    {intro.detailLabel}
-                  </span>
                 </div>
+                <p className="col-span-2 max-w-md text-[15px] leading-relaxed text-text-secondary md:col-span-4 md:text-base">{s.desc}</p>
+                <span className="hidden h-12 w-12 items-center justify-center justify-self-end rounded-full border border-border-primary text-text-primary transition-all duration-300 group-hover:border-transparent group-hover:bg-accent-primary group-hover:text-accent-ink md:order-last md:col-span-1 md:flex">
+                  <ArrowUpRight size={20} />
+                </span>
               </Link>
-            </motion.div>
+            </motion.li>
           ))}
-        </motion.div>
+        </motion.ul>
       </div>
     </section>
   );

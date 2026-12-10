@@ -10,7 +10,7 @@ import { useContent } from '../../context/ContentContext.jsx';
  * page keeps its own background/spacing. `showCta` hides the contact button
  * where the form is already on the page.
  */
-const FaqAccordion = ({ faq: faqProp, className = '', showCta = true }) => {
+const FaqAccordion = ({ faq: faqProp, className = '', showCta = true, showEyebrow = true }) => {
   const { faq: homeFaq } = useContent('home');
   const faq = faqProp || homeFaq;
   const [open, setOpen] = useState(0);
@@ -22,8 +22,8 @@ const FaqAccordion = ({ faq: faqProp, className = '', showCta = true }) => {
           className="lg:col-span-4"
         >
           <div className="lg:sticky lg:top-28">
-            <Eyebrow>{faq.eyebrow}</Eyebrow>
-            <h2 className="mt-5 whitespace-pre-line text-[2rem] font-black leading-[1.12] tracking-[-0.03em] text-text-primary md:text-5xl">
+            {showEyebrow && <Eyebrow className="mb-5">{faq.eyebrow}</Eyebrow>}
+            <h2 className="whitespace-pre-line text-[2rem] font-black leading-[1.12] tracking-[-0.03em] text-text-primary md:text-5xl">
               <Accented text={faq.headline} accent={faq.accent} />
             </h2>
             {faq.subhead && <p className="mt-5 text-base leading-relaxed text-text-secondary md:text-lg">{faq.subhead}</p>}
