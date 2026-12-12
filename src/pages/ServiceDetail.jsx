@@ -41,7 +41,7 @@ const ServiceDetail = () => {
   return (
     <div className="bg-bg-primary">
       {/* seoTitle carries the region keyword for search; the visible h1 below stays as-is. */}
-      <SEO title={data.seoTitle || data.title} description={data.desc} path={`/service/${id}`} image={data.heroImage} />
+      <SEO title={data.seoTitle || data.title} description={data.seoDesc || data.desc} path={`/service/${id}`} image={data.heroImage} />
 
       {/* Hero — copy left, image card right */}
       <section className="relative overflow-hidden bg-bg-primary pb-16 pt-32 md:pb-24 md:pt-40">

@@ -64,8 +64,9 @@ export const localBusiness = {
     {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-      opens: "09:00",
-      closes: "18:00",
+      // Must match the hours shown on /contact (global.contact … "Business Hours").
+      opens: "10:00",
+      closes: "19:00",
     },
   ],
   sameAs: SAME_AS,
@@ -95,7 +96,7 @@ export function service(id) {
     "@type": "Service",
     name: svc.seoTitle || svc.title,
     alternateName: svc.title,
-    description: svc.desc,
+    description: svc.seoDesc || svc.desc,
     serviceType: svc.title,
     url: `${SITE_URL}/service/${svc.id}`,
     image: svc.heroImage ? `${SITE_URL}${svc.heroImage}` : undefined,
@@ -169,6 +170,10 @@ export function schemasFor(routePath) {
         url: `${SITE_URL}/column/${a.slug}`,
         mainEntityOfPage: `${SITE_URL}/column/${a.slug}`,
         datePublished: String(a.date || "").replace(/\./g, "-"),
+        // No per-post edit history is kept, so modified = published.
+        dateModified: String(a.date || "").replace(/\./g, "-"),
+        // Columns have no cover art; the brand image keeps the node rich-result eligible.
+        image: `${SITE_URL}/og-image.png`,
         articleSection: a.badge,
         author: { "@id": ORG_ID },
         publisher: { "@id": ORG_ID },
