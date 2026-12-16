@@ -9,7 +9,7 @@ const AUTOPLAY_MS = 6500;
 
 const thumb = (id, q = 'hqdefault') => `https://img.youtube.com/vi/${id}/${q}.jpg`;
 
-/** Highlight the `accent` substring inside a title line with gradient text. */
+/** Highlight the `accent` substring inside a title line in flat gold. */
 const renderTitle = (title, accent) =>
   title.split('\n').map((line, li) => {
     if (!accent || !line.includes(accent)) {
@@ -19,7 +19,7 @@ const renderTitle = (title, accent) =>
     return (
       <span key={li} className="block">
         {before}
-        <span className="text-gradient">{accent}</span>
+        <span className="text-accent-soft">{accent}</span>
         {after}
       </span>
     );
@@ -155,7 +155,7 @@ const ProofBand = ({ stats, note }) => (
           } ${i > 0 ? 'lg:pl-8' : ''}`}
         >
           <dt className="mt-3 text-[13px] font-semibold text-white/55 md:text-sm">{st.label}</dt>
-          <dd className="text-[2.1rem] font-extrabold leading-none tracking-[-0.04em] text-white tabular-nums sm:text-[2.6rem] lg:text-[3.1rem]">
+          <dd className="text-[2.1rem] font-bold leading-none tracking-[-0.035em] text-white tabular-nums sm:text-[2.6rem] lg:text-[3.1rem]">
             {splitFigure(st.value)[0]}
             <span className="ml-1 text-[0.42em] font-bold tracking-normal text-accent-soft">{splitFigure(st.value)[1]}</span>
           </dd>
@@ -239,7 +239,6 @@ const HeroSlider = ({ onPlay }) => {
             'radial-gradient(760px circle at 8% 100%, rgba(234,164,0,0.20), transparent 60%), radial-gradient(640px circle at 88% 10%, rgba(180,119,10,0.18), transparent 60%)',
         }}
       />
-      <div className="dot-grid absolute inset-0 opacity-25 [mask-image:linear-gradient(to_bottom,#000,transparent_85%)]" />
       {/* Frame area — the viewfinder HUD frames the copy + stage, the proof band sits below it */}
       <div className="relative flex flex-1 flex-col">
         <Viewfinder labels={heroSlides.viewfinder} target={sectionRef} caption={slides[index]?.eyebrow} />
@@ -265,10 +264,10 @@ const HeroSlider = ({ onPlay }) => {
                     on ? 'visible translate-y-0 opacity-100 blur-0' : 'invisible translate-y-4 opacity-0 blur-[6px]'
                   }`}
                 >
-                  <Title className="text-[1.8rem] font-black leading-[1.16] tracking-[-0.035em] text-white sm:text-5xl lg:text-[3.2rem]">
+                  <Title className="text-[2rem] font-bold leading-[1.28] tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.5rem]">
                     {renderTitle(sl.title, sl.accent)}
                   </Title>
-                  <p className="mt-6 max-w-lg whitespace-pre-line text-base leading-relaxed text-white/65 md:text-lg">
+                  <p className="mt-6 max-w-lg whitespace-pre-line text-[17px] leading-[1.7] text-white/65 md:text-lg">
                     {sl.desc}
                   </p>
                 </div>

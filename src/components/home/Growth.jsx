@@ -6,28 +6,25 @@ import { useContent } from '../../context/ContentContext.jsx';
 
 // ── Mini visuals, one per step (decorative) ─────────────────────────────
 
-// 1 — channel plan document with data tags
-const PlanVisual = () => (
-  <div className="relative mx-auto w-[78%] rounded-2xl bg-white p-4 shadow-[0_18px_40px_-24px_rgba(11,16,32,0.45)]">
-    <div className="mb-3 flex items-center gap-2">
+// 1 — the channel plan as a checklist, written with the step's own lines
+const PlanVisual = ({ item }) => (
+  <div className="relative mx-auto w-[70%] rounded-[20px] bg-white p-4 shadow-[0_20px_44px_-28px_rgba(11,16,32,0.4)]">
+    <div className="mb-2 flex items-center gap-2">
       <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-accent-primary/12 text-accent-secondary">
         <FileText size={14} />
       </span>
-      <span className="h-2 w-24 rounded-full bg-text-primary/80" />
+      <span className="text-[11px] font-bold text-text-primary">{item?.title}</span>
     </div>
-    <div className="space-y-2">
-      <span className="block h-1.5 w-full rounded-full bg-border-primary" />
-      <span className="block h-1.5 w-5/6 rounded-full bg-border-primary" />
-      <span className="block h-1.5 w-2/3 rounded-full bg-border-primary" />
-    </div>
-    <div className="mt-4 flex flex-wrap gap-1.5">
-      {['데이터 분석', '소재 발굴', '원스톱'].map((t) => (
-        <span key={t} className="inline-flex items-center gap-1 rounded-full bg-accent-primary px-2.5 py-1 text-[10px] font-bold text-accent-ink">
-          <Check size={10} strokeWidth={3.2} />
-          {t}
-        </span>
+    <ul className="divide-y divide-border-primary">
+      {(item?.desc || []).map((d) => (
+        <li key={d.value} className="flex items-start gap-2 py-2 text-[10px] leading-snug text-text-secondary">
+          <span className="mt-px flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full bg-accent-primary text-accent-ink">
+            <Check size={8} strokeWidth={3.4} />
+          </span>
+          {d.value}
+        </li>
       ))}
-    </div>
+    </ul>
   </div>
 );
 
@@ -36,7 +33,7 @@ const ProbabilityVisual = () => {
   const reduce = useReducedMotion();
   const bars = [30, 44, 38, 58, 72, 66, 92];
   return (
-    <div className="mx-auto flex h-28 w-[78%] items-end gap-2 rounded-2xl bg-white p-4 shadow-[0_18px_40px_-24px_rgba(11,16,32,0.45)]">
+    <div className="mx-auto flex h-28 w-[70%] items-end gap-2 rounded-[20px] bg-white p-4 shadow-[0_20px_44px_-28px_rgba(11,16,32,0.4)]">
       {bars.map((h, i) => (
         <motion.span
           key={i}
@@ -54,7 +51,7 @@ const ProbabilityVisual = () => {
 
 // 3 — editing timeline tracks
 const EditVisual = () => (
-  <div className="mx-auto w-[82%] rounded-2xl bg-white p-4 shadow-[0_18px_40px_-24px_rgba(11,16,32,0.45)]">
+  <div className="mx-auto w-[72%] rounded-[20px] bg-white p-4 shadow-[0_20px_44px_-28px_rgba(11,16,32,0.4)]">
     <div className="mb-3 flex items-center gap-2 text-[10px] font-bold text-text-secondary">
       <Scissors size={13} className="text-accent-secondary" /> 00:12:08
     </div>
@@ -81,7 +78,7 @@ const EditVisual = () => (
 
 // 4 — one long video becomes several shorts
 const ShortsVisual = () => (
-  <div className="mx-auto flex w-[82%] items-center justify-center gap-2.5">
+  <div className="mx-auto flex w-[70%] items-center justify-center gap-2.5">
     <span className="flex aspect-video w-[44%] items-center justify-center rounded-xl bg-text-primary text-[10px] font-bold text-white/70">LONG</span>
     <ArrowRight size={18} strokeWidth={2.6} className="shrink-0 text-accent-secondary" />
     {[0, 1, 2].map((i) => (
@@ -101,10 +98,10 @@ const QuotaVisual = () => {
   const total = scarcity?.monthlyTotal ?? 20;
   const left = Math.min(total, scarcity?.remainingCount ?? 0);
   return (
-    <div className="mx-auto w-[80%] rounded-2xl bg-white p-4 shadow-[0_18px_40px_-24px_rgba(11,16,32,0.45)]">
+    <div className="mx-auto w-[70%] rounded-[20px] bg-white p-4 shadow-[0_20px_44px_-28px_rgba(11,16,32,0.4)]">
       <div className="mb-3 flex items-baseline justify-between">
         <span className="text-[11px] font-bold text-text-secondary">{scarcity?.remainingLabel}</span>
-        <span className="text-sm font-black text-accent-secondary">
+        <span className="text-sm font-bold text-accent-secondary">
           {left}{scarcity?.remainingUnit}
           <span className="text-text-secondary"> / {total}</span>
         </span>
@@ -120,14 +117,9 @@ const QuotaVisual = () => {
 
 const VISUALS = [PlanVisual, ProbabilityVisual, EditVisual, ShortsVisual, QuotaVisual];
 
-// The stage the visual sits on — warm paper, faint grid, a frame counter.
-const Stage = ({ index, total, children, className = '' }) => (
-  <div className={`relative flex items-center overflow-hidden rounded-[28px] bg-gradient-to-br from-[#fff6dc] via-[#faf7ef] to-surface-muted ring-1 ring-black/[0.04] ${className}`}>
-    <div className="bg-grid absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_at_center,#000_35%,transparent_80%)]" />
-    <span className="absolute left-5 top-4 text-xs font-bold tabular-nums tracking-[0.14em] text-accent-secondary/80">
-      {String(index + 1).padStart(2, '0')}
-      <span className="text-text-secondary/45"> / {String(total).padStart(2, '0')}</span>
-    </span>
+// The stage the visual sits on — one flat, soft-gray plate.
+const Stage = ({ children, className = '' }) => (
+  <div className={`relative flex items-center overflow-hidden rounded-[32px] bg-surface-muted ${className}`}>
     <div aria-hidden className="relative w-full">{children}</div>
   </div>
 );
@@ -144,21 +136,23 @@ const Step = ({ item, index, active, onActive }) => {
   return (
     <li
       ref={ref}
-      className={`border-t border-border-primary py-10 transition-opacity duration-500 first:border-t-0 first:pt-0 md:py-14 lg:min-h-[52vh] lg:py-16 ${
-        active ? 'lg:opacity-100' : 'lg:opacity-45'
+      className={`py-10 transition-opacity duration-500 first:pt-0 md:py-14 lg:min-h-[56vh] lg:py-16 ${
+        active ? 'lg:opacity-100' : 'lg:opacity-30'
       }`}
     >
       {/* Phones and tablets get the visual inline */}
-      <Stage index={index} total={VISUALS.length} className="mb-8 h-52 lg:hidden">
-        <Visual />
+      <Stage className="mb-8 h-64 lg:hidden">
+        <div className="origin-center scale-[1.12]">
+          <Visual item={item} />
+        </div>
       </Stage>
       <span className="text-sm font-bold text-accent-secondary">{item.step}</span>
-      <h3 className="mt-3 text-[1.55rem] font-black leading-[1.25] tracking-[-0.03em] text-text-primary [text-wrap:balance] md:text-[2.1rem]">
+      <h3 className="mt-3 text-[1.6rem] font-bold leading-[1.35] tracking-[-0.028em] text-text-primary [text-wrap:balance] md:text-[2.1rem]">
         {item.title}
       </h3>
       <ul className="mt-6 space-y-3">
         {item.desc.map((line, j) => (
-          <li key={j} className="flex items-start gap-3 text-[15px] leading-relaxed text-text-secondary md:text-[17px]">
+          <li key={j} className="flex items-start gap-3 text-base leading-[1.7] text-text-secondary md:text-[17px]">
             <span className="mt-[0.7em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent-primary" aria-hidden />
             <span>{line.value}</span>
           </li>
@@ -178,13 +172,13 @@ const Growth = () => {
   const Visual = VISUALS[active % VISUALS.length];
 
   return (
-    <section className="bg-bg-primary py-24 md:py-32">
+    <section className="bg-bg-primary py-28 md:py-40">
       <div className="mx-auto grid max-w-7xl gap-6 px-6 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
-            <SectionHeader headline={growth.headline} accent="성장" subhead={growth.subhead} className="mb-10! lg:mb-12!" />
+            <SectionHeader calm headline={growth.headline} accent="성장" subhead={growth.subhead} className="mb-10! lg:mb-12!" />
             <div className="hidden lg:block">
-              <Stage index={active} total={steps.length} className="h-[min(56vh,460px)]">
+              <Stage className="h-[min(56vh,460px)]">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={active}
@@ -194,7 +188,7 @@ const Growth = () => {
                     transition={{ duration: 0.45, ease: EASE_STANDARD }}
                     className="origin-center scale-[1.3]"
                   >
-                    <Visual />
+                    <Visual item={steps[active]} />
                   </motion.div>
                 </AnimatePresence>
               </Stage>

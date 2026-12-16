@@ -8,9 +8,10 @@ import { useContent } from '../../context/ContentContext.jsx';
  * Shared FAQ accordion used by the Home page and the Contact page.
  * Content comes from `home.faq`; `className` styles the outer <section> so each
  * page keeps its own background/spacing. `showCta` hides the contact button
- * where the form is already on the page.
+ * where the form is already on the page. `calm` (home) = Toss-style voice:
+ * bold headline with a flat accent, borderless rows.
  */
-const FaqAccordion = ({ faq: faqProp, className = '', showCta = true, showEyebrow = true }) => {
+const FaqAccordion = ({ faq: faqProp, className = '', showCta = true, showEyebrow = true, calm = false }) => {
   const { faq: homeFaq } = useContent('home');
   const faq = faqProp || homeFaq;
   const [open, setOpen] = useState(0);
@@ -23,8 +24,14 @@ const FaqAccordion = ({ faq: faqProp, className = '', showCta = true, showEyebro
         >
           <div className="lg:sticky lg:top-28">
             {showEyebrow && <Eyebrow className="mb-5">{faq.eyebrow}</Eyebrow>}
-            <h2 className="whitespace-pre-line text-[2rem] font-black leading-[1.12] tracking-[-0.03em] text-text-primary md:text-5xl">
-              <Accented text={faq.headline} accent={faq.accent} />
+            <h2
+              className={`whitespace-pre-line text-text-primary ${
+                calm
+                  ? 'text-[1.95rem] font-bold leading-[1.3] tracking-[-0.028em] md:text-[2.75rem]'
+                  : 'text-[2rem] font-black leading-[1.12] tracking-[-0.03em] md:text-5xl'
+              }`}
+            >
+              <Accented text={faq.headline} accent={faq.accent} solid={calm} />
             </h2>
             {faq.subhead && <p className="mt-5 text-base leading-relaxed text-text-secondary md:text-lg">{faq.subhead}</p>}
             {showCta && faq.ctaLabel && (
@@ -39,9 +46,13 @@ const FaqAccordion = ({ faq: faqProp, className = '', showCta = true, showEyebro
             return (
               <div
                 key={i}
-                className={`rounded-[22px] border transition-colors duration-300 ${
-                  isOpen ? 'border-accent-primary/40 bg-bg-elevated shadow-[var(--shadow-card)]' : 'border-border-primary bg-bg-elevated'
-                }`}
+                className={
+                  calm
+                    ? 'rounded-[22px] bg-bg-elevated transition-colors duration-300'
+                    : `rounded-[22px] border transition-colors duration-300 ${
+                        isOpen ? 'border-accent-primary/40 bg-bg-elevated shadow-[var(--shadow-card)]' : 'border-border-primary bg-bg-elevated'
+                      }`
+                }
               >
                 <h3>
                   <button

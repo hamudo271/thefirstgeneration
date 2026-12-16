@@ -24,14 +24,19 @@ export const stagger = {
   visible: { opacity: 1, transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
 };
 
-/** Gradient-highlight the `accent` substring inside `text`. */
-export const Accented = ({ text = '', accent }) => {
+/**
+ * Highlight the `accent` substring inside `text`.
+ * Default is the gold gradient; `solid` paints it one flat gold (the calm,
+ * Toss-style voice used on the home page) — `dark` picks the shade for ink panels.
+ */
+export const Accented = ({ text = '', accent, solid = false, dark = false }) => {
   if (!accent || !text.includes(accent)) return <>{text}</>;
   const [before, after] = text.split(accent);
+  const cls = !solid ? 'text-gradient' : dark ? 'text-accent-soft' : 'text-accent-secondary';
   return (
     <>
       {before}
-      <span className="text-gradient">{accent}</span>
+      <span className={cls}>{accent}</span>
       {after}
     </>
   );
@@ -166,8 +171,15 @@ export const PageHero = ({ eyebrow, title, accent, subhead, children }) => (
  * `split` puts the headline left and the subhead/action right on desktop;
  * `center` stacks everything centred; `tone="dark"` for ink panels.
  */
-export const SectionHeader = ({ eyebrow, headline, accent, subhead, center, split, action, tone = 'light', className = '' }) => {
+export const SectionHeader = ({ eyebrow, headline, accent, subhead, center, split, action, tone = 'light', calm = false, className = '' }) => {
   const dark = tone === 'dark';
+  // `calm` = the home page's Toss-style voice: bold (not black) weight, airier
+  // leading, a flat accent, a longer runway before the content.
+  const h2Cls = calm
+    ? 'text-[1.95rem] font-bold leading-[1.3] tracking-[-0.028em] md:text-[2.75rem] lg:text-[3.1rem]'
+    : 'text-[2rem] font-black leading-[1.12] tracking-[-0.03em] md:text-5xl lg:text-[3.4rem]';
+  const subCls = calm ? 'text-[17px] leading-[1.7] md:text-lg' : 'text-base leading-relaxed md:text-lg';
+  const gap = calm ? 'mb-12 md:mb-20' : 'mb-14 md:mb-16';
   const head = (
     <>
       {eyebrow && (
@@ -177,11 +189,9 @@ export const SectionHeader = ({ eyebrow, headline, accent, subhead, center, spli
       )}
       <motion.h2
         initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}
-        className={`whitespace-pre-line text-[2rem] font-black leading-[1.12] tracking-[-0.03em] md:text-5xl lg:text-[3.4rem] ${
-          dark ? 'text-white' : 'text-text-primary'
-        }`}
+        className={`whitespace-pre-line ${h2Cls} ${dark ? 'text-white' : 'text-text-primary'}`}
       >
-        <Accented text={headline} accent={accent} />
+        <Accented text={headline} accent={accent} solid={calm} dark={dark} />
       </motion.h2>
     </>
   );
@@ -189,7 +199,7 @@ export const SectionHeader = ({ eyebrow, headline, accent, subhead, center, spli
     <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
       {subhead && (
         <p
-          className={`whitespace-pre-line text-base leading-relaxed md:text-lg ${dark ? 'text-white/60' : 'text-text-secondary'} ${
+          className={`whitespace-pre-line ${subCls} ${dark ? 'text-white/60' : 'text-text-secondary'} ${
             center ? 'mx-auto max-w-2xl' : 'max-w-2xl'
           }`}
         >
@@ -202,14 +212,14 @@ export const SectionHeader = ({ eyebrow, headline, accent, subhead, center, spli
 
   if (split) {
     return (
-      <div className={`mb-14 grid gap-6 md:mb-16 lg:grid-cols-12 lg:items-end lg:gap-12 ${className}`}>
+      <div className={`${gap} grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12 ${className}`}>
         <div className="lg:col-span-7">{head}</div>
         {side && <div className="lg:col-span-5 lg:pb-1.5">{side}</div>}
       </div>
     );
   }
   return (
-    <div className={`mb-14 md:mb-16 ${center ? 'text-center' : ''} ${className}`}>
+    <div className={`${gap} ${center ? 'text-center' : ''} ${className}`}>
       {head}
       {side && <div className="mt-5">{side}</div>}
     </div>

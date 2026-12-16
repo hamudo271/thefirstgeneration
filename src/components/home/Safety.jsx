@@ -15,7 +15,7 @@ const Figure = ({ value, unit, label, index }) => (
     className={`flex flex-col-reverse border-white/10 px-5 py-8 md:px-8 md:py-10 ${divider(index)}`}
   >
     <p className="mt-3 text-sm font-semibold leading-snug text-white/55 md:text-[15px]">{label}</p>
-    <p className="text-[3.2rem] font-extrabold leading-none tracking-[-0.045em] text-white tabular-nums md:text-[4.6rem]">
+    <p className="text-[3.2rem] font-bold leading-none tracking-[-0.04em] text-white tabular-nums md:text-[4.6rem]">
       {value}
       <span className="ml-1 text-[0.36em] font-bold tracking-normal text-accent-soft">{unit}</span>
     </p>
@@ -32,14 +32,13 @@ const Safety = () => {
   const metrics = safety.metrics || [];
 
   return (
-    <section className="bg-bg-primary px-4 py-6 md:px-6 md:py-10">
-      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[32px] bg-ink px-6 py-20 md:rounded-[40px] md:px-14 md:py-28">
-        <div className="dot-grid absolute inset-0 opacity-30 [mask-image:radial-gradient(ellipse_at_top,#000_30%,transparent_75%)]" />
+    <section className="bg-bg-primary px-4 py-8 md:px-6 md:py-16">
+      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[32px] bg-ink px-6 py-20 md:rounded-[40px] md:px-14 md:py-32">
         <div
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(640px circle at 20% 0%, rgba(234,164,0,0.22), transparent 60%), radial-gradient(560px circle at 95% 100%, rgba(180,119,10,0.26), transparent 60%)',
+              'radial-gradient(720px circle at 50% 0%, rgba(234,164,0,0.14), transparent 62%)',
           }}
         />
         <div className="relative z-10">
@@ -52,9 +51,9 @@ const Safety = () => {
             </motion.p>
             <motion.h2
               initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}
-              className="text-[2rem] font-black tracking-[-0.03em] text-white md:text-5xl lg:text-[3.4rem]"
+              className="text-[2rem] font-bold leading-[1.3] tracking-[-0.028em] text-white md:text-[2.75rem] lg:text-[3.1rem]"
             >
-              <Accented text={safety.headline} accent={safety.accent} />
+              <Accented text={safety.headline} accent={safety.accent} solid dark />
             </motion.h2>
           </div>
 

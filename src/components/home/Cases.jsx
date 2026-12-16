@@ -35,15 +35,16 @@ const Cases = ({ onPlay }) => {
   const arrowCls = (disabled) =>
     `flex h-11 w-11 items-center justify-center rounded-full border transition-colors ${
       disabled
-        ? 'cursor-default border-border-primary text-text-secondary/35'
-        : 'border-border-primary bg-bg-elevated text-text-primary hover:border-text-primary'
+        ? 'cursor-default border-transparent bg-bg-elevated/60 text-text-secondary/35'
+        : 'border-transparent bg-bg-elevated text-text-primary hover:bg-text-primary hover:text-white'
     }`;
 
   return (
-    <section className="overflow-hidden bg-surface-muted py-24 md:py-32">
+    <section className="overflow-hidden bg-surface-muted py-28 md:py-40">
       <div className="mx-auto max-w-7xl px-6">
         <SectionHeader
           split
+          calm
           headline={cases.headline}
           accent={cases.accent}
           subhead={cases.subhead}
@@ -82,7 +83,7 @@ const Cases = ({ onPlay }) => {
               className="group block w-full text-left"
               aria-label={`${c.title || c.tag} — ${cases.playLabel}`}
             >
-              <div className="relative aspect-video overflow-hidden rounded-[22px] bg-ink shadow-[0_2px_4px_rgba(11,16,32,0.06),0_28px_50px_-30px_rgba(11,16,32,0.55)] transition-shadow duration-500 group-hover:shadow-[0_2px_4px_rgba(11,16,32,0.06),0_40px_70px_-34px_rgba(11,16,32,0.7)] md:rounded-[26px]">
+              <div className="relative aspect-video overflow-hidden rounded-[22px] bg-ink md:rounded-[28px]">
                 <YtThumb
                   id={c.videoId}
                   className="h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.06]"
@@ -103,7 +104,7 @@ const Cases = ({ onPlay }) => {
                 )}
               </div>
               {c.title && (
-                <h3 className="mt-5 line-clamp-2 px-1 text-[17px] font-bold leading-snug tracking-tight text-text-primary transition-colors duration-300 group-hover:text-accent-secondary md:text-xl">
+                <h3 className="mt-5 line-clamp-2 px-1 text-[17px] font-bold leading-[1.45] tracking-[-0.02em] text-text-primary transition-colors duration-300 group-hover:text-text-secondary md:text-xl">
                   {c.title}
                 </h3>
               )}

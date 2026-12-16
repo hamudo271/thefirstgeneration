@@ -32,7 +32,7 @@ const Word = ({ progress, index, count, accent, children }) => {
   const y = useTransform(a, [0, 1], [10, 0]);
   return (
     <motion.span
-      className={`inline-block ${accent ? 'text-gradient' : 'text-white'}`}
+      className={`inline-block ${accent ? 'text-accent-soft' : 'text-white'}`}
       style={{ opacity, filter, y }}
     >
       {children}
@@ -82,11 +82,11 @@ const CameraStatement = () => {
   if (reduce) {
     return (
       <section className="bg-ink px-6 py-28 text-center md:py-36">
-        <p className="mx-auto max-w-5xl text-4xl font-extrabold leading-[1.18] tracking-tight text-white [text-wrap:balance] [word-break:keep-all] md:text-6xl">
+        <p className="mx-auto max-w-5xl text-4xl font-bold leading-[1.28] tracking-[-0.03em] text-white [text-wrap:balance] [word-break:keep-all] md:text-6xl">
           {lines.map((line, li) => (
             <span key={li} className="block [text-wrap:balance]">
               {line.map((w, i) => (
-                <span key={i} className={accentWords.has(w) ? 'text-gradient' : undefined}>{w}{' '}</span>
+                <span key={i} className={accentWords.has(w) ? 'text-accent-soft' : undefined}>{w}{' '}</span>
               ))}
             </span>
           ))}
@@ -144,7 +144,7 @@ const CameraStatement = () => {
 
         {/* Statement — pulls focus word by word */}
         <motion.div className="relative z-10 mx-auto max-w-6xl px-6 text-center" style={{ opacity: fadeOut }}>
-          <p className="text-[2rem] font-extrabold leading-[1.18] tracking-tight [text-wrap:balance] [word-break:keep-all] sm:text-5xl md:text-6xl lg:text-[5.4rem]">
+          <p className="text-[2rem] font-bold leading-[1.28] tracking-[-0.03em] [text-wrap:balance] [word-break:keep-all] sm:text-5xl md:text-6xl lg:text-[5.4rem]">
             {lines.map((line, li) => (
               <span key={li} className="block [text-wrap:balance]">
                 {line.map((w, i) => (

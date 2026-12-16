@@ -13,7 +13,7 @@ const Compare = ({ compare }) => {
       variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-60px' }}
       className="relative mt-14 grid gap-4 md:mt-20 md:grid-cols-2 md:gap-5"
     >
-      <motion.div variants={fadeInUp} className="rounded-[28px] border border-border-primary bg-surface-muted p-7 md:p-10">
+      <motion.div variants={fadeInUp} className="rounded-[28px] bg-surface-muted p-7 md:p-10">
         <p className="text-sm font-bold text-text-secondary">{compare.before.label}</p>
         <ul className="mt-5 divide-y divide-border-primary">
           {compare.before.items.map((item) => (
@@ -48,7 +48,7 @@ const Compare = ({ compare }) => {
       {compare.vs && (
         <span
           aria-hidden
-          className="absolute left-1/2 top-1/2 z-10 hidden h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-border-primary bg-bg-primary text-sm font-black tracking-tight text-text-primary shadow-[0_12px_30px_-12px_rgba(11,16,32,0.35)] md:flex"
+          className="absolute left-1/2 top-1/2 z-10 hidden h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-bg-primary text-sm font-bold tracking-tight text-text-primary ring-[6px] ring-bg-primary md:flex"
         >
           {compare.vs}
         </span>
@@ -76,7 +76,7 @@ const Label = ({ children, dark }) => (
 );
 
 const Figure = ({ value, className = '' }) => (
-  <div className={`mt-3 text-[3.4rem] font-black leading-none tracking-[-0.045em] tabular-nums md:text-[4.6rem] lg:text-[5.4rem] ${className}`}>
+  <div className={`mt-3 text-[3.4rem] font-bold leading-none tracking-[-0.04em] tabular-nums md:text-[4.6rem] lg:text-[5.2rem] ${className}`}>
     <CountUp value={value} />
   </div>
 );
@@ -151,7 +151,7 @@ const RatioVisual = ({ ratio, note, base }) => {
     <div className="mt-auto pt-10 md:pt-12">
       <div className="flex items-end justify-between gap-4">
         <p className="text-base font-bold leading-snug tracking-tight text-text-primary sm:text-lg md:text-xl">{note}</p>
-        <span className="text-gradient text-2xl font-black tabular-nums md:text-[1.75rem]">{pct}%</span>
+        <span className="text-2xl font-bold tabular-nums text-accent-secondary md:text-[1.75rem]">{pct}%</span>
       </div>
       <div className="mt-4 h-3 overflow-hidden rounded-full bg-surface-muted md:h-3.5" role="img" aria-label={`${note} ${pct}%`}>
         <motion.div
@@ -179,23 +179,23 @@ const BrandIntro = () => {
   const [views, creators, followers, rank, ...extra] = brandIntro.stats;
 
   return (
-    <section className="relative overflow-hidden bg-bg-primary pb-28 pt-16 md:pb-36 md:pt-24">
+    <section className="relative overflow-hidden bg-bg-primary pb-28 pt-16 md:pb-40 md:pt-28">
       <div className="relative z-10 mx-auto max-w-7xl px-6">
         {/* Editorial header */}
         <motion.h2
           initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}
-          className="text-[2.05rem] font-black leading-[1.14] tracking-[-0.035em] text-text-primary md:text-[3.4rem] lg:text-[4.3rem]"
+          className="text-[2.05rem] font-bold leading-[1.28] tracking-[-0.032em] text-text-primary md:text-[3.3rem] lg:text-[4rem]"
         >
           {/* Each line balanced on its own so phones wrap at a natural phrase */}
           {brandIntro.headline.split('\n').map((line) => (
             <span key={line} className="block [text-wrap:balance]">
-              <Accented text={line} accent={brandIntro.accent} />
+              <Accented text={line} accent={brandIntro.accent} solid />
             </span>
           ))}
         </motion.h2>
         <motion.p
           initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}
-          className="mt-8 max-w-2xl text-lg leading-relaxed text-text-secondary md:text-xl [text-wrap:pretty]"
+          className="mt-8 max-w-2xl text-[17px] leading-[1.7] text-text-secondary md:text-xl [text-wrap:pretty]"
         >
           {brandIntro.body}
         </motion.p>
@@ -209,7 +209,7 @@ const BrandIntro = () => {
               initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}
               className="flex flex-wrap items-end justify-between gap-x-6 gap-y-1.5 px-4 pb-6 pt-6 md:px-6 md:pb-8 md:pt-8"
             >
-              <h3 className="text-2xl font-black tracking-tight text-text-primary md:text-[2rem]">{brandIntro.proofTitle}</h3>
+              <h3 className="text-2xl font-bold tracking-[-0.025em] text-text-primary md:text-[2rem]">{brandIntro.proofTitle}</h3>
               {brandIntro.proofNote && <p className="text-xs font-semibold text-text-secondary md:text-sm">{brandIntro.proofNote}</p>}
             </motion.div>
           )}
@@ -233,15 +233,9 @@ const BrandIntro = () => {
                   aria-hidden className="absolute inset-0 -z-10"
                   style={{ background: 'radial-gradient(520px circle at 50% 120%, rgba(234,164,0,0.38), transparent 60%)' }}
                 />
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute -bottom-10 -right-4 -z-10 select-none text-[15rem] font-black leading-none tracking-[-0.06em] text-white/[0.04] md:text-[18rem]"
-                >
-                  1
-                </span>
                 <Label dark>{rank.label}</Label>
                 <div className="mt-auto pt-16">
-                  <Figure value={rank.value} className="text-gradient" />
+                  <Figure value={rank.value} className="text-accent-soft" />
                   <Desc dark>{rank.desc}</Desc>
                 </div>
               </Tile>

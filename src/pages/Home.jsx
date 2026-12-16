@@ -34,7 +34,7 @@ const Home = () => {
       <Safety />
       <Process />
       <Services />
-      <FaqAccordion className="bg-surface-muted py-24 md:py-32" showEyebrow={false} />
+      <FaqAccordion className="bg-surface-muted py-28 md:py-40" showEyebrow={false} calm />
       <FinalCta />
       <VideoLightbox videoId={video} onClose={() => setVideo(null)} />
       <ScarcityBar />

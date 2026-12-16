@@ -14,10 +14,11 @@ const Process = () => {
   const steps = process.steps;
 
   return (
-    <section className="bg-surface-muted py-24 md:py-32">
+    <section className="bg-surface-muted py-28 md:py-40">
       <div className="mx-auto max-w-7xl px-6">
         <SectionHeader
           split
+          calm
           headline={process.title}
           subhead={process.subhead?.replace('{n}', steps.length)}
         />
@@ -53,14 +54,14 @@ const Process = () => {
                     className={`relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full ring-[6px] ring-surface-muted transition-colors duration-300 ${
                       last
                         ? 'bg-brand-gradient'
-                        : 'bg-bg-elevated text-text-primary shadow-[0_8px_20px_-12px_rgba(11,16,32,0.4)] group-hover:bg-ink group-hover:text-accent-soft'
+                        : 'bg-bg-elevated text-text-primary group-hover:bg-ink group-hover:text-accent-soft'
                     }`}
                   >
                     <Icon size={21} strokeWidth={2} />
                   </span>
                   <div className="min-w-0 pt-1 lg:pt-6">
                     <span className="text-xs font-bold tabular-nums tracking-[0.14em] text-accent-secondary">{item.step}</span>
-                    <h3 className="mt-1.5 text-lg font-black tracking-tight text-text-primary lg:text-[1.15rem]">{item.title}</h3>
+                    <h3 className="mt-1.5 text-lg font-bold tracking-[-0.02em] text-text-primary lg:text-[1.15rem]">{item.title}</h3>
                     <p className="mt-2 text-[15px] leading-relaxed text-text-secondary lg:px-1 lg:text-sm">{item.desc}</p>
                   </div>
                 </motion.li>
@@ -76,10 +77,10 @@ const Process = () => {
         >
           <div
             className="absolute inset-0"
-            style={{ background: 'radial-gradient(420px circle at 0% 100%, rgba(234,164,0,0.3), transparent 65%)' }}
+            style={{ background: 'radial-gradient(420px circle at 0% 100%, rgba(234,164,0,0.16), transparent 65%)' }}
             aria-hidden
           />
-          <p className="relative text-xl font-black leading-snug md:text-2xl">
+          <p className="relative text-xl font-bold leading-snug tracking-[-0.02em] md:text-2xl">
             {process.ctaTitle}
             <span className="mt-1.5 block text-[15px] font-medium leading-relaxed text-white/60 md:text-base">{process.ctaBody}</span>
           </p>

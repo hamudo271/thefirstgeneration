@@ -20,7 +20,7 @@ const FinalCta = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/60" />
         <div
           className="absolute inset-0"
-          style={{ background: 'radial-gradient(640px circle at 0% 100%, rgba(234,164,0,0.25), transparent 60%)' }}
+          style={{ background: 'radial-gradient(640px circle at 0% 100%, rgba(234,164,0,0.16), transparent 60%)' }}
         />
         <div className="relative z-10 grid gap-12 px-6 py-20 md:px-14 md:py-24 lg:grid-cols-12 lg:items-center lg:gap-16">
           <div className="lg:col-span-7">
@@ -32,7 +32,7 @@ const FinalCta = () => {
             </motion.p>
             <motion.h2
               initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}
-              className="mt-4 whitespace-pre-line text-[2.1rem] font-black leading-[1.12] tracking-[-0.03em] text-white md:text-6xl"
+              className="mt-4 whitespace-pre-line text-[2.1rem] font-bold leading-[1.28] tracking-[-0.03em] text-white md:text-[3.4rem]"
             >
               {finalCta.headline}
             </motion.h2>

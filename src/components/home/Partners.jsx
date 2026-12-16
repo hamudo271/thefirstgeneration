@@ -8,10 +8,11 @@ import { useContent } from '../../context/ContentContext.jsx';
 const Partners = () => {
   const { partners } = useContent('home');
   return (
-    <section className="bg-bg-primary py-24 md:py-32">
+    <section className="bg-bg-primary py-28 md:py-40">
       <div className="mx-auto max-w-7xl px-6">
         <SectionHeader
           split
+          calm
           headline={partners.headline}
           accent={partners.accent}
           subhead={partners.subhead}
