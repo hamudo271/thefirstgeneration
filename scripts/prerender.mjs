@@ -36,6 +36,7 @@ const routes = [
   "/pricing",
   "/column",
   "/contact",
+  "/privacy",
   ...(defaults.serviceDetail?.services?.items ?? []).map((s) => `/service/${s.id}`),
   ...(defaults.column?.list?.items ?? []).map((a) => `/column/${a.slug}`),
 ];
@@ -60,6 +61,7 @@ const KEYWORDS = {
   "/pricing": "영상 제작 비용, 유튜브 대행 비용, 숏폼 제작 견적, 영상 편집 가격",
   "/column": "유튜브 채널 성장, 숏폼 노하우, 인플루언서 마케팅, 로컬 마케팅",
   "/contact": "광주 영상 제작 문의, 영상 제작 견적, 유튜브 대행 상담",
+  "/privacy": "더퍼스트제너레이션 개인정보처리방침",
 };
 
 // Column articles inherit the column keyword set plus their own slug topic.

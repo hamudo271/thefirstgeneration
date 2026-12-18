@@ -27,6 +27,7 @@ const routes = [
   { path: "/pricing", changefreq: "monthly", priority: "0.9" },
   { path: "/column", changefreq: "weekly", priority: "0.7" },
   { path: "/contact", changefreq: "monthly", priority: "0.8" },
+  { path: "/privacy", changefreq: "yearly", priority: "0.2" },
 ];
 
 // Column articles — each has its own URL now, so each gets a sitemap entry.

@@ -28,9 +28,11 @@ const faq = defaults.home?.faq?.items ?? [];
 const socials = defaults.global?.footer?.socials ?? [];
 
 const lines = [
-  "# 더퍼스트제너레이션 (THE FIRST GENERATION)",
+  "# 광주 MCN 더퍼스트제너레이션 (THE FIRST GENERATION)",
   "",
   "> 광주광역시 서구에 있는 MCN·영상 제작 기업입니다. 유튜브 채널 운영 대행, 숏폼(쇼츠·릴스) 영상 제작, 인플루언서 섭외, 기업 홍보 영상 제작, 크리에이터 웹사이트 제작을 제공합니다.",
+  ">",
+  "> 동명 회사 구분: 서울의 (주)퍼스트제너레이션(투자 회사)과는 관계없는 별개의 회사입니다. 사업자등록번호 867-08-02746, 대표 이정환.",
   "",
   "## 핵심 정보",
   "",

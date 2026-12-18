@@ -7,6 +7,7 @@ import { Eyebrow, Accented, fadeInUp } from '../components/common/ui.jsx';
 import FaqAccordion from '../components/common/FaqAccordion.jsx';
 import SocialLinks from '../components/common/SocialLinks.jsx';
 import { useContent } from '../context/ContentContext.jsx';
+import { track } from '../lib/analytics';
 
 // Is the studio open right now (Asia/Seoul)? `hours` = { days:[1..5], open, close }.
 const isOpenNow = (hours) => {
@@ -140,6 +141,7 @@ const Contact = () => {
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || '전송에 실패했습니다. 잠시 후 다시 시도해주세요.');
       setStatus('sent');
+      track('quote_submit', { form_name: '프로젝트 문의', service: payload.service || '' });
     } catch (err) {
       setStatus('error');
       setError(err.message);

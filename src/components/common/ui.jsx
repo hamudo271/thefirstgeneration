@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight, X } from 'lucide-react';
+import { track } from '../../lib/analytics';
 
 // Shared easing curve used across the site's scroll/entrance animations.
 export const EASE_STANDARD = [0.22, 1, 0.36, 1];
@@ -276,7 +277,11 @@ export const CTABand = ({ eyebrow, headline, subhead, button, to = '/contact', s
 );
 
 /** Reusable YouTube lightbox. */
-export const VideoLightbox = ({ videoId, onClose }) => (
+export const VideoLightbox = ({ videoId, onClose }) => {
+  useEffect(() => {
+    if (videoId) track('portfolio_play', { video_id: videoId, page: window.location.pathname });
+  }, [videoId]);
+  return (
   <AnimatePresence>
     {videoId && (
       <motion.div
@@ -306,4 +311,5 @@ export const VideoLightbox = ({ videoId, onClose }) => (
       </motion.div>
     )}
   </AnimatePresence>
-);
+  );
+};

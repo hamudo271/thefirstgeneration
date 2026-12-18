@@ -1,4 +1,4 @@
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Layout from './components/layout/Layout';
 import Home from './pages/Home';
@@ -12,6 +12,8 @@ import Pricing from './pages/Pricing';
 import WebDev from './pages/WebDev';
 import Contact from './pages/Contact';
 import NotFound from './pages/NotFound';
+import Privacy from './pages/Privacy';
+import { installClickTracking } from './lib/analytics';
 
 import SmoothScroll from './components/common/SmoothScroll';
 import ScrollToTop from './components/common/ScrollToTop';
@@ -22,6 +24,7 @@ import TopProgressBar from './components/common/TopProgressBar';
 const AdminApp = lazy(() => import('./admin/AdminApp.jsx'));
 
 function PublicSite() {
+  useEffect(() => installClickTracking(), []);
   return (
     <SmoothScroll>
       <ScrollToTop />
@@ -36,6 +39,7 @@ function PublicSite() {
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/privacy" element={<Privacy />} />
           <Route path="/column" element={<Column />} />
           <Route path="/column/:slug" element={<ColumnDetail />} />
           <Route path="*" element={<NotFound />} />
